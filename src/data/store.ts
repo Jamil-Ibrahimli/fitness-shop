@@ -1,7 +1,7 @@
 import type { StoreInfo } from './types'
 
 export const store: StoreInfo = {
-  name: 'FORMA',
+  name: 'ABCFORM',
   city: 'Баку',
   tagline: 'Спортивное питание под задачу',
   description:
@@ -10,7 +10,7 @@ export const store: StoreInfo = {
   phoneDisplay: '+994 77 313 93 63',
   hours: 'Отвечаем с 9:00 до 22:00',
   socials: [
-    { label: 'Instagram', url: 'https://instagram.com/', handle: '@forma.baku' },
+    { label: 'Instagram', url: 'https://instagram.com/', handle: '@abcform.baku' },
     { label: 'WhatsApp', url: 'https://wa.me/994773139363', handle: '+994 77 313 93 63' },
   ],
 }

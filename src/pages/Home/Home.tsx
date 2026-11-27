@@ -4,15 +4,15 @@ import { ArrowIcon, WhatsAppIcon } from '../../components/Icons/Icons'
 import { ProductCard } from '../../components/ProductCard/ProductCard'
 import { SectionHead } from '../../components/SectionHead/SectionHead'
 import { guides } from '../../data/guides'
-import { getProduct, products } from '../../data/products'
+import { products } from '../../data/products'
 import { store } from '../../data/store'
 import { calculate } from '../../lib/calories'
-import { formatNumber } from '../../lib/format'
+import { formatNumber, plural } from '../../lib/format'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { generalMessage, waLink } from '../../lib/whatsapp'
 import styles from './Home.module.css'
 
-const facts = ['Только оригинал', 'Доставка по Баку за день', 'Подберу под цель', 'Заказ в WhatsApp']
+const facts = ['Только оригинал', 'Доставка по Баку за день', 'Подберём под цель', 'Заказ в WhatsApp']
 
 // Пример для блока калькулятора — считается той же формулой, что и на странице.
 const example = calculate({ sex: 'male', age: 30, height: 180, weight: 80, activity: 'moderate', goal: 'maintain' })
@@ -20,8 +20,15 @@ const example = calculate({ sex: 'male', age: 30, height: 180, weight: 80, activ
 export function Home() {
   usePageMeta(null, store.description)
 
-  const hits = products.filter((p) => p.isHit).slice(0, 5)
-  const spotlight = getProduct('on-gold-standard-whey')
+  // Хиты: отмеченные isHit. Если таких нет — первые товары в наличии.
+  const marked = products.filter((p) => p.isHit)
+  const hits = (marked.length > 0 ? marked : products.filter((p) => p.status === 'in-stock')).slice(0, 5)
+
+  // Цифра на первом экране: белок первого хита, у которого он заполнен.
+  // Если ни у одного хита нет данных — показываем, сколько товаров в наличии (считается само).
+  const spotlight = hits.find((p) => p.perServing?.protein !== undefined)
+  const inStock = products.filter((p) => p.status === 'in-stock').length
+  const preorder = products.filter((p) => p.status === 'preorder').length
 
   return (
     <>
@@ -59,19 +66,31 @@ export function Home() {
               </div>
             </div>
 
-            {spotlight && spotlight.perServing?.protein && (
+            {spotlight?.perServing?.protein !== undefined ? (
               <Link to={`/catalog/${spotlight.slug}`} className={styles.spec}>
-                <span className={styles.specLabel}>Хит · {spotlight.brand}</span>
+                <span className={styles.specLabel}>Хит{spotlight.brand && ` · ${spotlight.brand}`}</span>
                 <span className={styles.specBig}>
-                  {spotlight.perServing.protein}
+                  {formatNumber(spotlight.perServing.protein)}
                   <small>г</small>
                 </span>
-                <span className={styles.specText}>белка в одной мерной ложке</span>
+                <span className={styles.specText}>белка в одной порции</span>
                 <span className={styles.specRow}>
                   <span>{spotlight.name}</span>
-                  <span>{spotlight.servings} порций</span>
+                  {spotlight.servings && <span>{spotlight.servings} порций</span>}
                 </span>
               </Link>
+            ) : (
+              inStock > 0 && (
+                <Link to="/catalog?stock=1" className={styles.spec}>
+                  <span className={styles.specLabel}>Прямо сейчас</span>
+                  <span className={styles.specBig}>{inStock}</span>
+                  <span className={styles.specText}>{plural(inStock, ['товар', 'товара', 'товаров'])} в наличии</span>
+                  <span className={styles.specRow}>
+                    <span>{preorder > 0 ? `Ещё ${preorder} — под заказ` : 'Доставка по Баку'}</span>
+                    <span>Смотреть →</span>
+                  </span>
+                </Link>
+              )
             )}
           </div>
         </div>

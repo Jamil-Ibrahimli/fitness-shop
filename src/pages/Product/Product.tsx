@@ -9,6 +9,7 @@ import { VariantPicker } from '../../components/VariantPicker/VariantPicker'
 import { getCategoryLabel, getProduct, products, statusHints } from '../../data/products'
 import type { NutritionFact, Product as ProductType } from '../../data/types'
 import { formatNumber, formatPrice } from '../../lib/format'
+import { fullName } from '../../lib/product'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { orderLink } from '../../lib/whatsapp'
 import { NotFound } from '../NotFound/NotFound'
@@ -36,7 +37,9 @@ function nutritionRows(p: ProductType): NutritionFact[] {
 function ProductView({ product }: { product: ProductType }) {
   usePageMeta(
     `${product.name} — ${formatPrice(product.price)}`,
-    `${product.brand} ${product.name}${product.weight ? `, ${product.weight}` : ''}. ${product.short} Заказ в WhatsApp.`,
+    [`${fullName(product)}${product.weight ? `, ${product.weight}` : ''}.`, product.short, 'Заказ в WhatsApp.']
+      .filter(Boolean)
+      .join(' '),
   )
 
   const values = product.variants?.values ?? []
@@ -105,6 +108,12 @@ function ProductView({ product }: { product: ProductType }) {
     ...products.filter((p) => p.isHit && p.category !== product.category && p.slug !== product.slug),
   ].slice(0, 4)
 
+  // Разделы ниже показываются, только если для них есть данные. Номера идут подряд.
+  const showNutrition = Boolean(s) && (rows.length > 0 || hero !== null)
+  const hasNote = (product.note?.length ?? 0) > 0
+  let sectionNum = 0
+  const nextNum = () => String(++sectionNum).padStart(2, '0')
+
   const categoryLabel = getCategoryLabel(product.category)
   const meta = [product.weight, product.servings && `${product.servings} порций`].filter(Boolean)
 
@@ -123,7 +132,7 @@ function ProductView({ product }: { product: ProductType }) {
           </div>
 
           <div className={styles.info}>
-            <p className={styles.brand}>{product.brand}</p>
+            {product.brand && <p className={styles.brand}>{product.brand}</p>}
             <h1 className={styles.title}>{product.name}</h1>
             {meta.length > 0 && (
               <p className={styles.meta}>{meta.join(' · ')}</p>
@@ -135,7 +144,7 @@ function ProductView({ product }: { product: ProductType }) {
             </div>
             <p className={styles.hint}>{statusHints[product.status]}</p>
 
-            <p className={styles.short}>{product.short}</p>
+            {product.short && <p className={styles.short}>{product.short}</p>}
 
             <div ref={orderRef} className={styles.order}>
               {product.variants && needsVariant && (
@@ -149,10 +158,10 @@ function ProductView({ product }: { product: ProductType }) {
       </div>
 
       {/* ---------- Состав ---------- */}
-      {s && (
+      {s && showNutrition && (
         <section className={styles.section} aria-labelledby="nutrition-title">
           <div className="container">
-            <SectionHead id="nutrition-title" num="01" label={`Порция — ${s.size}`} title="Что внутри" />
+            <SectionHead id="nutrition-title" num={nextNum()} label={`Порция — ${s.size}`} title="Что внутри" />
             <div className={styles.nutrition}>
               {hero && (
                 <p className={styles.bigFigure}>
@@ -182,17 +191,19 @@ function ProductView({ product }: { product: ProductType }) {
         </section>
       )}
 
-      {/* ---------- Мнение ---------- */}
-      <section className={`${styles.section} ${styles.noteSection}`} aria-labelledby="note-title">
-        <div className="container">
-          <SectionHead id="note-title" num={s ? '02' : '01'} label="Описание" title="О товаре" />
-          <div className={styles.note}>
-            {product.note.map((t) => (
-              <p key={t}>{t}</p>
-            ))}
+      {/* ---------- Описание ---------- */}
+      {hasNote && (
+        <section className={styles.section} aria-labelledby="note-title">
+          <div className="container">
+            <SectionHead id="note-title" num={nextNum()} label="Описание" title="О товаре" />
+            <div className={styles.note}>
+              {product.note?.map((t) => (
+                <p key={t}>{t}</p>
+              ))}
+            </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
       {/* ---------- Похожие ---------- */}
       {related.length > 0 && (
@@ -200,7 +211,7 @@ function ProductView({ product }: { product: ProductType }) {
           <div className="container">
             <SectionHead
               id="related-title"
-              num={s ? '03' : '02'}
+              num={nextNum()}
               label="Ещё посмотреть"
               title="С этим берут"
               link={{ to: '/catalog', text: 'Весь каталог' }}

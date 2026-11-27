@@ -1,6 +1,8 @@
 import { Link } from 'react-router-dom'
 import type { Product } from '../../data/types'
 import { formatPrice } from '../../lib/format'
+import { quickOrderLink } from '../../lib/whatsapp'
+import { WhatsAppIcon } from '../Icons/Icons'
 import { ProductImage } from '../ProductImage/ProductImage'
 import { StatusBadge } from '../StatusBadge/StatusBadge'
 import styles from './ProductCard.module.css'
@@ -9,29 +11,47 @@ interface Props {
   product: Product
   /** Показывать короткое описание под названием. */
   withShort?: boolean
+  /** Крупный вид на телефоне — для списка в одну колонку. */
+  large?: boolean
+  /** Кнопка «Заказать в WhatsApp» прямо в карточке. */
+  withOrder?: boolean
   className?: string
 }
 
-export function ProductCard({ product, withShort = false, className }: Props) {
+export function ProductCard({ product, withShort = false, large = false, withOrder = false, className }: Props) {
   const meta = [product.weight, product.servings && `${product.servings} порц.`].filter(Boolean).join(' · ')
+  const orderLabel = product.status === 'soon' ? 'Узнать о поступлении' : 'Заказать в WhatsApp'
 
   return (
-    <article className={[styles.card, className].filter(Boolean).join(' ')}>
+    <article className={[styles.card, large && styles.large, className].filter(Boolean).join(' ')}>
       <Link to={`/catalog/${product.slug}`} className={styles.link}>
         <div className={styles.media}>
           <ProductImage product={product} />
           <StatusBadge status={product.status} short className={styles.badge} />
         </div>
         <div className={styles.body}>
-          <p className={styles.brand}>{product.brand}</p>
+          {product.brand && <p className={styles.brand}>{product.brand}</p>}
           <h3 className={styles.name}>{product.name}</h3>
-          {withShort && <p className={styles.short}>{product.short}</p>}
+          {withShort && product.short && <p className={styles.short}>{product.short}</p>}
           <div className={styles.foot}>
             <span className={styles.price}>{formatPrice(product.price)}</span>
             {meta && <span className={styles.meta}>{meta}</span>}
           </div>
         </div>
       </Link>
+
+      {withOrder && (
+        <a
+          className={[styles.order, product.status === 'soon' && styles.orderSoon].filter(Boolean).join(' ')}
+          href={quickOrderLink(product)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={`${orderLabel}: ${product.name}`}
+        >
+          <WhatsAppIcon size={20} />
+          {orderLabel}
+        </a>
+      )}
     </article>
   )
 }

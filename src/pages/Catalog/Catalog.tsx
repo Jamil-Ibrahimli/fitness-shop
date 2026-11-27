@@ -110,7 +110,7 @@ export function Catalog() {
         {visible.length > 0 ? (
           <div className={styles.grid}>
             {visible.map((p) => (
-              <ProductCard key={p.slug} product={p} />
+              <ProductCard key={p.slug} product={p} large withShort withOrder />
             ))}
           </div>
         ) : (

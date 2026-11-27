@@ -1,5 +1,6 @@
 import { useState } from 'react'
 import type { Product } from '../../data/types'
+import { fullName } from '../../lib/product'
 import styles from './ProductImage.module.css'
 
 type Shape = 'jar' | 'bag' | 'bottle' | 'shaker' | 'loop'
@@ -87,14 +88,14 @@ export function ProductImage({ product, tone = 'light', className, eager }: Prop
         <img
           className={[styles.img, loaded && styles.loaded].filter(Boolean).join(' ')}
           src={src}
-          alt={`${product.brand} ${product.name}`}
+          alt={fullName(product)}
           loading={eager ? 'eager' : 'lazy'}
           decoding="async"
           onLoad={() => setLoadedSrc(src ?? null)}
           onError={() => setFailedSrc(src ?? null)}
         />
       )}
-      {!showImage && <span className="visually-hidden">{`${product.brand} ${product.name}`}</span>}
+      {!showImage && <span className="visually-hidden">{fullName(product)}</span>}
     </div>
   )
 }

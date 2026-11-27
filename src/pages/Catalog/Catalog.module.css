@@ -214,15 +214,13 @@
   color: var(--c-gray-600);
 }
 
+/* телефон — одна колонка, крупно */
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 32px 12px;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 40px;
 }
 
-.grid h3 {
-  font-size: 1.0625rem;
-}
 
 @media (min-width: 700px) {
   .grid {

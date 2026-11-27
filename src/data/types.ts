@@ -36,25 +36,35 @@ export interface PerServing {
   extra?: NutritionFact[]
 }
 
+/**
+ * Товар.
+ * ОБЯЗАТЕЛЬНО: slug, name, category, status, price.
+ * Всё остальное — по желанию. Не заполнил — блок на сайте просто не покажется.
+ */
 export interface Product {
   /** Часть адреса: /catalog/<slug>. Латиница, через дефис. */
   slug: string
   name: string
-  brand: string
   category: CategoryId
   status: ProductStatus
   /** Цена в манатах. */
   price: number
+
+  /* ---------- необязательные ---------- */
+
+  /** Путь от корня сайта: /images/products/<файл>. Нет фото — будет заглушка. */
+  image?: string
+  brand?: string
   /** Вес или объём упаковки: «2,27 кг», «700 мл». */
   weight?: string
   servings?: number
+  /** Вкусы / цвета на выбор. */
   variants?: ProductVariants
-  /** Путь от корня сайта: /images/products/<файл>. Если файла нет — будет плейсхолдер. */
-  image?: string
   /** Одна строка для карточки. */
-  short: string
+  short?: string
   /** Пара абзацев описания от имени магазина. */
-  note: string[]
+  note?: string[]
+  /** Состав на порцию — только если точно знаешь (с этикетки). */
   perServing?: PerServing
   /** Показывать в «Хитах» на главной. */
   isHit?: boolean

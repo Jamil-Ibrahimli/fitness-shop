@@ -218,8 +218,8 @@ export const products: Product[] = [
   },
   {
     slug: 'shaker-700',
-    name: 'Шейкер с сеткой 700 мл',
-    brand: 'FORMA',
+    name: 'Шейкер с сеткой',
+    brand: 'ABCFORM',
     category: 'accessories',
     status: 'in-stock',
     price: 15,
@@ -234,7 +234,7 @@ export const products: Product[] = [
   {
     slug: 'lifting-straps',
     name: 'Лямки для тяги',
-    brand: 'FORMA',
+    brand: 'ABCFORM',
     category: 'accessories',
     status: 'in-stock',
     price: 20,
@@ -249,7 +249,7 @@ export const products: Product[] = [
   {
     slug: 'resistance-bands',
     name: 'Набор резинок, 5 штук',
-    brand: 'FORMA',
+    brand: 'ABCFORM',
     category: 'accessories',
     status: 'preorder',
     price: 38,

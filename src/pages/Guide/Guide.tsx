@@ -65,7 +65,7 @@ function GuideView({ guide }: { guide: GuideType }) {
               <Link to={`/catalog/${product.slug}`} className={styles.relatedCard}>
                 <ProductImage product={product} className={styles.relatedImg} />
                 <span className={styles.relatedInfo}>
-                  <span className={styles.relatedBrand}>{product.brand}</span>
+                  {product.brand && <span className={styles.relatedBrand}>{product.brand}</span>}
                   <span className={styles.relatedName}>{product.name}</span>
                   <span className={styles.relatedPrice}>{formatPrice(product.price)}</span>
                 </span>
