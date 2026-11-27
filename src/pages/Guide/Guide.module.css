@@ -1,0 +1,275 @@
+.wrap {
+  padding-top: 16px;
+}
+
+.crumbs {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--c-gray-600);
+}
+
+.crumbs a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  text-decoration: none;
+}
+
+.crumbs a:hover {
+  color: var(--c-accent);
+}
+
+.accent {
+  color: var(--c-accent);
+}
+
+.title {
+  max-width: 16ch;
+  margin-top: 8px;
+  font-size: clamp(2.5rem, 1.3rem + 5.2vw, 6rem);
+  line-height: 1;
+}
+
+.lead {
+  max-width: 44ch;
+  margin-top: 20px;
+  font-size: var(--fs-l);
+  line-height: 1.5;
+}
+
+.meta {
+  margin-top: 16px;
+  font-size: var(--fs-xs);
+  color: var(--c-gray-600);
+}
+
+.body {
+  display: grid;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.art {
+  padding: 24px 28px;
+  background: var(--c-bg-alt);
+  border-radius: var(--r-s);
+}
+
+.art svg {
+  max-width: 320px;
+  margin-inline: auto;
+}
+
+@media (min-width: 900px) {
+  .head {
+    padding-top: 16px;
+  }
+
+  .body {
+    grid-template-columns: repeat(12, 1fr);
+    gap: 24px;
+    align-items: start;
+    margin-top: 56px;
+  }
+
+  .art {
+    grid-column: 1 / span 4;
+    position: sticky;
+    top: calc(var(--header-h) + 24px);
+    padding: 36px 32px;
+  }
+
+  .content {
+    grid-column: 6 / -1;
+  }
+}
+
+/* ---------- пункты ---------- */
+
+.points {
+  list-style: none;
+  padding: 0;
+  border-top: 1px solid var(--c-ink);
+}
+
+.point {
+  display: grid;
+  grid-template-columns: 3rem 1fr;
+  gap: 8px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--c-line);
+}
+
+.pointNum {
+  font-family: var(--ff-display);
+  font-size: 1.75rem;
+  font-weight: 700;
+  line-height: 1;
+  color: var(--c-line);
+  -webkit-text-stroke: 1px var(--c-gray-600);
+}
+
+.pointTitle {
+  font-size: clamp(1.25rem, 1rem + 1vw, 1.625rem);
+  line-height: 1.1;
+}
+
+.pointText {
+  max-width: 56ch;
+  margin-top: 8px;
+  color: var(--c-gray-700);
+}
+
+@media (min-width: 900px) {
+  .point {
+    grid-template-columns: 4.5rem 1fr;
+    padding: 28px 0;
+  }
+
+  .pointNum {
+    font-size: 2.5rem;
+  }
+
+  .pointText {
+    font-size: var(--fs-l);
+  }
+}
+
+/* ---------- мягкая ссылка на товар ---------- */
+
+.related {
+  margin-top: 40px;
+}
+
+.relatedText {
+  max-width: 48ch;
+  margin-bottom: 14px;
+  font-size: var(--fs-m);
+  color: var(--c-gray-700);
+}
+
+.relatedCard {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  align-items: center;
+  gap: 16px;
+  padding: 10px 16px 10px 10px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-s);
+  text-decoration: none;
+  transition: border-color var(--dur) var(--ease);
+}
+
+.relatedCard:hover {
+  border-color: var(--c-ink);
+}
+
+.relatedImg {
+  width: 72px;
+}
+
+.relatedImg span {
+  display: none;
+}
+
+.relatedImg > div {
+  padding: 8px;
+  grid-template-rows: 1fr;
+}
+
+.relatedInfo {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.relatedBrand {
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--c-gray-600);
+}
+
+.relatedName {
+  font-family: var(--ff-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  line-height: 1.1;
+  text-transform: uppercase;
+}
+
+.relatedPrice {
+  margin-top: 4px;
+  font-family: var(--ff-display);
+  font-weight: 700;
+  color: var(--c-accent);
+}
+
+.relatedArrow {
+  transition: transform var(--dur) var(--ease);
+}
+
+.relatedCard:hover .relatedArrow {
+  transform: translateX(3px);
+}
+
+.disclaimer {
+  margin-top: 32px;
+  font-size: var(--fs-xs);
+  color: var(--c-gray-600);
+}
+
+/* ---------- следующий гайд ---------- */
+
+.next {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-block: var(--section-y);
+  padding-top: 16px;
+  border-top: 6px solid var(--c-ink);
+  text-decoration: none;
+}
+
+.nextCaps {
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--c-gray-600);
+}
+
+.nextTitle {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  font-family: var(--ff-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1.02;
+  text-transform: uppercase;
+  transition: color var(--dur) var(--ease);
+}
+
+.nextTitle svg {
+  flex-shrink: 0;
+  transition: transform var(--dur) var(--ease);
+}
+
+.next:hover .nextTitle {
+  color: var(--c-accent);
+}
+
+.next:hover svg {
+  transform: translateX(4px);
+}

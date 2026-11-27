@@ -1,0 +1,85 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: var(--tap);
+  padding: 0 22px;
+  border: 2px solid transparent;
+  border-radius: var(--r-s);
+  font-family: var(--ff-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease),
+    border-color var(--dur) var(--ease),
+    transform var(--dur) var(--ease);
+}
+
+.btn svg {
+  flex-shrink: 0;
+  transition: transform var(--dur) var(--ease);
+}
+
+.btn:hover svg:last-child {
+  transform: translateX(3px);
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.l {
+  min-height: 56px;
+  padding: 0 28px;
+  font-size: 1.0625rem;
+}
+
+.block {
+  display: flex;
+  width: 100%;
+}
+
+.primary {
+  background: var(--c-accent);
+  color: #fff;
+}
+
+.primary:hover {
+  background: var(--c-accent-hover);
+}
+
+.dark {
+  background: var(--c-ink);
+  color: var(--c-on-dark);
+}
+
+.dark:hover {
+  background: var(--c-accent);
+}
+
+.outline {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+.outline:hover {
+  background: var(--c-ink);
+  color: var(--c-on-dark);
+}
+
+/* для тёмных блоков */
+.light {
+  background: var(--c-on-dark);
+  color: var(--c-ink);
+}
+
+.light:hover {
+  background: var(--c-accent);
+  color: #fff;
+}

@@ -1,0 +1,55 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 26px;
+  padding: 0 9px;
+  border: 1px solid transparent;
+  border-radius: var(--r-s);
+  font-family: var(--ff-display);
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+}
+
+.in-stock {
+  background: var(--c-ink);
+  color: var(--c-on-dark);
+}
+
+.in-stock .dot {
+  background: var(--c-accent);
+}
+
+/* Под заказ — доступен, просто дольше: контур, не серый */
+.preorder {
+  background: var(--c-bg);
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+.preorder .dot {
+  background: transparent;
+  border: 1.5px solid var(--c-ink);
+}
+
+.soon {
+  background: var(--c-bg);
+  border-color: var(--c-line);
+  color: var(--c-gray-700);
+}
+
+.soon .dot {
+  width: 8px;
+  height: 1.5px;
+  border-radius: 0;
+}

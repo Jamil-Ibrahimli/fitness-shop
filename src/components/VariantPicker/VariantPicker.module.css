@@ -1,0 +1,81 @@
+.group {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.legend {
+  margin-bottom: 10px;
+  padding: 0;
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--c-gray-600);
+}
+
+.current {
+  color: var(--c-ink);
+}
+
+.options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.option {
+  position: relative;
+  cursor: pointer;
+}
+
+.option input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.option span {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  padding: 0 16px;
+  border: 1px solid var(--c-line);
+  border-radius: var(--r-s);
+  font-size: var(--fs-s);
+  font-weight: 500;
+  transition:
+    border-color var(--dur) var(--ease),
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.option:hover span {
+  border-color: var(--c-ink);
+}
+
+.option input:checked + span {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-on-dark);
+  box-shadow: inset 0 -3px 0 var(--c-accent);
+}
+
+.option input:focus-visible + span {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+
+.hasError .option span {
+  border-color: var(--c-accent);
+}
+
+.error {
+  margin-top: 10px;
+  font-size: var(--fs-s);
+  font-weight: 600;
+  color: var(--c-accent-hover);
+}

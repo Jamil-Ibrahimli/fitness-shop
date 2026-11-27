@@ -1,0 +1,100 @@
+import { useState } from 'react'
+import type { Product } from '../../data/types'
+import styles from './ProductImage.module.css'
+
+type Shape = 'jar' | 'bag' | 'bottle' | 'shaker' | 'loop'
+
+function shapeFor(product: Product): Shape {
+  if (product.category === 'gainer') return 'bag'
+  if (product.category === 'health') return 'bottle'
+  if (product.category === 'accessories') return product.slug.includes('shaker') ? 'shaker' : 'loop'
+  return 'jar'
+}
+
+function Silhouette({ shape }: { shape: Shape }) {
+  const common = {
+    fill: 'none',
+    stroke: 'currentColor',
+    strokeWidth: 1.5,
+    vectorEffect: 'non-scaling-stroke' as const,
+  }
+  return (
+    <svg className={styles.shape} viewBox="0 0 120 160" aria-hidden="true">
+      {shape === 'jar' && (
+        <g {...common}>
+          <rect x="30" y="18" width="60" height="16" />
+          <path d="M26 34h68v112H26z" />
+          <rect className={styles.label} x="26" y="70" width="68" height="34" />
+          <path d="M36 82h30M36 92h18" />
+        </g>
+      )}
+      {shape === 'bag' && (
+        <g {...common}>
+          <path d="M30 22h60l6 124H24z" />
+          <path d="M30 34h60" />
+          <rect className={styles.label} x="27" y="72" width="66" height="36" />
+          <path d="M38 84h30M38 95h20" />
+        </g>
+      )}
+      {shape === 'bottle' && (
+        <g {...common}>
+          <rect x="44" y="26" width="32" height="14" />
+          <path d="M38 40h44v20l4 6v80H34V66l4-6z" />
+          <rect className={styles.label} x="34" y="84" width="52" height="30" />
+          <ellipse cx="60" cy="99" rx="10" ry="5" />
+        </g>
+      )}
+      {shape === 'shaker' && (
+        <g {...common}>
+          <path d="M40 16h40v18H40z" />
+          <path d="M34 34h52l-6 112H40z" />
+          <path d="M37 60h46M38 80h44M39 100h42" strokeDasharray="2 4" />
+          <rect className={styles.label} x="40" y="112" width="40" height="12" />
+        </g>
+      )}
+      {shape === 'loop' && (
+        <g {...common}>
+          <path d="M28 40c0-12 64-12 64 0v80c0 12-64 12-64 0z" />
+          <path d="M40 46c0-6 40-6 40 0v68c0 6-40 6-40 0z" />
+          <rect className={styles.label} x="52" y="70" width="16" height="20" />
+        </g>
+      )}
+    </svg>
+  )
+}
+
+interface Props {
+  product: Product
+  tone?: 'light' | 'dark'
+  className?: string
+  eager?: boolean
+}
+
+export function ProductImage({ product, tone = 'light', className, eager }: Props) {
+  const [failedSrc, setFailedSrc] = useState<string | null>(null)
+  const [loadedSrc, setLoadedSrc] = useState<string | null>(null)
+  const src = product.image
+  const showImage = Boolean(src) && failedSrc !== src
+  const loaded = showImage && loadedSrc === src
+
+  return (
+    <div className={[styles.frame, styles[tone], loaded && styles.hasPhoto, className].filter(Boolean).join(' ')}>
+      <div className={styles.placeholder} aria-hidden="true">
+        <Silhouette shape={shapeFor(product)} />
+        <span className={styles.foot}>{product.weight}</span>
+      </div>
+      {showImage && (
+        <img
+          className={[styles.img, loaded && styles.loaded].filter(Boolean).join(' ')}
+          src={src}
+          alt={`${product.brand} ${product.name}`}
+          loading={eager ? 'eager' : 'lazy'}
+          decoding="async"
+          onLoad={() => setLoadedSrc(src ?? null)}
+          onError={() => setFailedSrc(src ?? null)}
+        />
+      )}
+      {!showImage && <span className="visually-hidden">{`${product.brand} ${product.name}`}</span>}
+    </div>
+  )
+}

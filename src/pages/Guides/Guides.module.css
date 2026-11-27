@@ -1,0 +1,213 @@
+.head {
+  padding-block: 24px 32px;
+}
+
+.kicker {
+  color: var(--c-gray-600);
+}
+
+.accent {
+  color: var(--c-accent);
+}
+
+.headGrid {
+  display: grid;
+  gap: 16px;
+  margin-top: 16px;
+}
+
+.title {
+  margin-left: -0.03em;
+  font-size: clamp(4rem, 1.5rem + 12vw, 11rem);
+  line-height: 0.82;
+}
+
+.intro {
+  max-width: 36ch;
+  color: var(--c-gray-700);
+}
+
+@media (min-width: 900px) {
+  .head {
+    padding-block: 40px 56px;
+  }
+
+  .headGrid {
+    grid-template-columns: 7fr 1fr 4fr;
+    align-items: end;
+  }
+
+  .intro {
+    grid-column: 3;
+    padding-bottom: 8px;
+  }
+}
+
+/* ---------- первый гайд — крупно ---------- */
+
+.featured {
+  display: grid;
+  border-top: 1px solid var(--c-ink);
+  padding-top: 16px;
+  text-decoration: none;
+}
+
+.featuredArt {
+  padding: 28px 32px;
+  background: var(--c-bg-alt);
+  border-radius: var(--r-s);
+}
+
+.featuredArt svg {
+  max-width: 360px;
+  margin-inline: auto;
+}
+
+.featuredText {
+  padding-top: 20px;
+}
+
+.meta {
+  display: flex;
+  gap: 12px;
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--ls-caps);
+  text-transform: uppercase;
+  color: var(--c-gray-600);
+}
+
+.num {
+  color: var(--c-accent);
+}
+
+.featuredTitle {
+  margin-top: 10px;
+  font-size: var(--fs-3xl);
+  line-height: 0.95;
+  transition: color var(--dur) var(--ease);
+}
+
+.lead {
+  max-width: 40ch;
+  margin-top: 14px;
+  font-size: var(--fs-l);
+  color: var(--c-gray-700);
+}
+
+.more {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  margin-top: 12px;
+  font-family: var(--ff-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border-bottom: 2px solid var(--c-ink);
+}
+
+.more svg {
+  transition: transform var(--dur) var(--ease);
+}
+
+.featured:hover .featuredTitle {
+  color: var(--c-accent);
+}
+
+.featured:hover .more svg {
+  transform: translateX(3px);
+}
+
+@media (min-width: 900px) {
+  .featured {
+    grid-template-columns: 6fr 1fr 5fr;
+    align-items: end;
+  }
+
+  .featuredText {
+    grid-column: 3;
+    padding-top: 0;
+  }
+}
+
+/* ---------- остальные — строками ---------- */
+
+.list {
+  list-style: none;
+  margin: 48px 0 var(--section-y);
+  padding: 0;
+  border-top: 1px solid var(--c-ink);
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2rem 1fr 76px;
+  gap: 12px;
+  align-items: start;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--c-line);
+  text-decoration: none;
+}
+
+.rowNum {
+  padding-top: 4px;
+  font-family: var(--ff-display);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: var(--ls-caps);
+  color: var(--c-gray-600);
+}
+
+.rowBody {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.rowTitle {
+  font-family: var(--ff-display);
+  font-size: clamp(1.375rem, 1rem + 1.6vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.02;
+  text-transform: uppercase;
+  transition: color var(--dur) var(--ease);
+}
+
+.rowLead {
+  max-width: 52ch;
+  font-size: var(--fs-s);
+  color: var(--c-gray-700);
+}
+
+.rowMin {
+  font-size: var(--fs-xs);
+  color: var(--c-gray-600);
+}
+
+.thumb {
+  display: block;
+  padding: 8px;
+  background: var(--c-bg-alt);
+  border-radius: var(--r-s);
+}
+
+.row:hover .rowTitle {
+  color: var(--c-accent);
+}
+
+@media (min-width: 900px) {
+  .row {
+    grid-template-columns: 4rem 1fr 180px;
+    gap: 24px;
+    padding: 28px 0;
+  }
+
+  .thumb {
+    padding: 14px 18px;
+  }
+}

@@ -1,0 +1,76 @@
+:root {
+  /* Палитра: ~70% фон, ~20% графит, ~10% акцент */
+  --c-bg: #f4f4f2;
+  --c-bg-alt: #eaeae6;
+  --c-ink: #141414;
+  --c-ink-2: #222220;
+  --c-accent: #e63312;
+  --c-accent-hover: #c92a0c;
+  --c-gray-700: #4a4a47; /* вторичный текст на светлом, 8.6:1 */
+  --c-gray-600: #6b6b67; /* подписи на светлом, 5.1:1 */
+  --c-gray-400: #9d9d98; /* подписи на тёмном, 6.9:1 */
+  --c-line: #d6d6d1;
+  --c-line-dark: #34342f;
+  --c-on-dark: #f4f4f2;
+
+  /* Шрифты */
+  --ff-display: 'Oswald Variable', 'Arial Narrow', sans-serif;
+  --ff-body: 'Golos Text Variable', 'Segoe UI', Roboto, sans-serif;
+
+  /* Шкала (mobile-first, растёт до десктопа) */
+  --fs-xs: 0.75rem; /* 12 — подписи капсом */
+  --fs-s: 0.875rem; /* 14 */
+  --fs-m: 1rem; /* 16 — основной */
+  --fs-l: 1.125rem; /* 18 */
+  --fs-xl: clamp(1.375rem, 1.1rem + 1.2vw, 1.75rem);
+  --fs-2xl: clamp(1.75rem, 1.3rem + 2.2vw, 2.75rem);
+  --fs-3xl: clamp(2.5rem, 1.6rem + 4.4vw, 4.5rem);
+  --fs-display: clamp(3.5rem, 1.8rem + 9vw, 9.5rem);
+  --fs-giant: clamp(5rem, 2.5rem + 13vw, 13rem);
+
+  --lh-tight: 0.92;
+  --lh-head: 1.05;
+  --lh-body: 1.55;
+  --ls-caps: 0.12em;
+
+  /* Отступы */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+  --s-9: 96px;
+  --s-10: 128px;
+
+  --section-y: clamp(56px, 8vw, 120px);
+  --gutter: 16px;
+  --max: 1280px;
+  --header-h: 60px;
+
+  /* Радиусы: почти прямые углы */
+  --r-s: 2px;
+  --r-m: 6px;
+
+  --tap: 44px;
+  --ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dur: 180ms;
+
+  /* Зерно для тёмных блоков */
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 0.55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@media (min-width: 768px) {
+  :root {
+    --gutter: 28px;
+    --header-h: 72px;
+  }
+}
+
+@media (min-width: 1100px) {
+  :root {
+    --gutter: 40px;
+  }
+}

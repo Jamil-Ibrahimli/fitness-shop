@@ -1,0 +1,231 @@
+import { useEffect, useRef, useState } from 'react'
+import { Link, useParams } from 'react-router-dom'
+import { WhatsAppIcon } from '../../components/Icons/Icons'
+import { ProductCard } from '../../components/ProductCard/ProductCard'
+import { ProductImage } from '../../components/ProductImage/ProductImage'
+import { SectionHead } from '../../components/SectionHead/SectionHead'
+import { StatusBadge } from '../../components/StatusBadge/StatusBadge'
+import { VariantPicker } from '../../components/VariantPicker/VariantPicker'
+import { getCategoryLabel, getProduct, products, statusHints } from '../../data/products'
+import type { NutritionFact, Product as ProductType } from '../../data/types'
+import { formatNumber, formatPrice } from '../../lib/format'
+import { usePageMeta } from '../../lib/usePageMeta'
+import { orderLink } from '../../lib/whatsapp'
+import { NotFound } from '../NotFound/NotFound'
+import styles from './Product.module.css'
+
+export function Product() {
+  const { slug = '' } = useParams()
+  const product = getProduct(slug)
+  if (!product) return <NotFound />
+  // key сбрасывает выбранный вкус при переходе на другой товар
+  return <ProductView key={product.slug} product={product} />
+}
+
+function nutritionRows(p: ProductType): NutritionFact[] {
+  const s = p.perServing
+  if (!s) return []
+  const rows: NutritionFact[] = []
+  if (s.calories !== undefined) rows.push({ label: 'Калории', value: `${formatNumber(s.calories)} ккал` })
+  if (s.protein !== undefined) rows.push({ label: 'Белок', value: `${formatNumber(s.protein)} г` })
+  if (s.carbs !== undefined) rows.push({ label: 'Углеводы', value: `${formatNumber(s.carbs)} г` })
+  if (s.fat !== undefined) rows.push({ label: 'Жиры', value: `${formatNumber(s.fat)} г` })
+  return [...rows, ...(s.extra ?? [])]
+}
+
+function ProductView({ product }: { product: ProductType }) {
+  usePageMeta(
+    `${product.name} — ${formatPrice(product.price)}`,
+    `${product.brand} ${product.name}${product.weight ? `, ${product.weight}` : ''}. ${product.short} Заказ в WhatsApp.`,
+  )
+
+  const values = product.variants?.values ?? []
+  const [picked, setPicked] = useState<string | null>(values.length === 1 ? values[0] : null)
+  const [error, setError] = useState<string | null>(null)
+  const needsVariant = values.length > 1
+  const ready = !needsVariant || picked !== null
+
+  const orderRef = useRef<HTMLDivElement>(null)
+  const [orderVisible, setOrderVisible] = useState(true)
+  const [footerVisible, setFooterVisible] = useState(false)
+
+  useEffect(() => {
+    const order = orderRef.current
+    const footer = document.getElementById('site-footer')
+    if (!order || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver((entries) => {
+      for (const e of entries) {
+        if (e.target === order) setOrderVisible(e.isIntersecting)
+        else setFooterVisible(e.isIntersecting)
+      }
+    })
+    io.observe(order)
+    if (footer) io.observe(footer)
+    return () => io.disconnect()
+  }, [])
+
+  const pick = (v: string) => {
+    setPicked(v)
+    setError(null)
+  }
+
+  const askForVariant = () => {
+    setError(`Сначала выбери ${product.variants?.label ?? 'вариант'} — так мы сразу поймём, что везти.`)
+    const el = orderRef.current
+    el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
+    el?.querySelector<HTMLInputElement>('input[type="radio"]')?.focus({ preventScroll: true })
+  }
+
+  const ctaLabel = product.status === 'soon' ? 'Узнать о поступлении' : 'Заказать в WhatsApp'
+
+  const renderCta = (className: string, label = ctaLabel) =>
+    ready ? (
+      <a className={className} href={orderLink(product, picked ?? undefined)} target="_blank" rel="noopener noreferrer">
+        <WhatsAppIcon size={20} />
+        {label}
+      </a>
+    ) : (
+      <button type="button" className={className} onClick={askForVariant}>
+        <WhatsAppIcon size={20} />
+        {label}
+      </button>
+    )
+
+  const rows = nutritionRows(product)
+  const s = product.perServing
+  const hero =
+    s?.protein !== undefined
+      ? { value: formatNumber(s.protein), unit: 'г', label: 'белка в порции' }
+      : s?.extra?.[0]
+        ? { value: s.extra[0].value.replace(/\s.*$/, ''), unit: s.extra[0].value.replace(/^\S+\s?/, ''), label: s.extra[0].label }
+        : null
+
+  const related = [
+    ...products.filter((p) => p.category === product.category && p.slug !== product.slug),
+    ...products.filter((p) => p.isHit && p.category !== product.category && p.slug !== product.slug),
+  ].slice(0, 4)
+
+  const categoryLabel = getCategoryLabel(product.category)
+  const meta = [product.weight, product.servings && `${product.servings} порций`].filter(Boolean)
+
+  return (
+    <>
+      <div className={`container ${styles.top}`}>
+        <nav aria-label="Навигация" className={styles.crumbs}>
+          <Link to="/catalog">Каталог</Link>
+          <span aria-hidden="true">/</span>
+          <Link to={`/catalog?cat=${product.category}`}>{categoryLabel}</Link>
+        </nav>
+
+        <div className={styles.layout}>
+          <div className={styles.media}>
+            <ProductImage product={product} eager />
+          </div>
+
+          <div className={styles.info}>
+            <p className={styles.brand}>{product.brand}</p>
+            <h1 className={styles.title}>{product.name}</h1>
+            {meta.length > 0 && (
+              <p className={styles.meta}>{meta.join(' · ')}</p>
+            )}
+
+            <div className={styles.priceRow}>
+              <span className={styles.price}>{formatPrice(product.price)}</span>
+              <StatusBadge status={product.status} />
+            </div>
+            <p className={styles.hint}>{statusHints[product.status]}</p>
+
+            <p className={styles.short}>{product.short}</p>
+
+            <div ref={orderRef} className={styles.order}>
+              {product.variants && needsVariant && (
+                <VariantPicker variants={product.variants} value={picked} onChange={pick} error={error} />
+              )}
+              {renderCta(styles.cta)}
+              <p className={styles.ctaNote}>Откроется WhatsApp с готовым сообщением. Предоплата не нужна.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* ---------- Состав ---------- */}
+      {s && (
+        <section className={styles.section} aria-labelledby="nutrition-title">
+          <div className="container">
+            <SectionHead id="nutrition-title" num="01" label={`Порция — ${s.size}`} title="Что внутри" />
+            <div className={styles.nutrition}>
+              {hero && (
+                <p className={styles.bigFigure}>
+                  <span className={styles.bigValue}>
+                    {hero.value}
+                    <small>{hero.unit}</small>
+                  </span>
+                  <span className={styles.bigLabel}>{hero.label}</span>
+                </p>
+              )}
+              <dl className={styles.table}>
+                {rows.map((r) => (
+                  <div key={r.label} className={styles.tableRow}>
+                    <dt>{r.label}</dt>
+                    <dd>{r.value}</dd>
+                  </div>
+                ))}
+                {product.servings && (
+                  <div className={styles.tableRow}>
+                    <dt>Порций в упаковке</dt>
+                    <dd>{product.servings}</dd>
+                  </div>
+                )}
+              </dl>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Мнение ---------- */}
+      <section className={`${styles.section} ${styles.noteSection}`} aria-labelledby="note-title">
+        <div className="container">
+          <SectionHead id="note-title" num={s ? '02' : '01'} label="Описание" title="О товаре" />
+          <div className={styles.note}>
+            {product.note.map((t) => (
+              <p key={t}>{t}</p>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ---------- Похожие ---------- */}
+      {related.length > 0 && (
+        <section className={styles.section} aria-labelledby="related-title">
+          <div className="container">
+            <SectionHead
+              id="related-title"
+              num={s ? '03' : '02'}
+              label="Ещё посмотреть"
+              title="С этим берут"
+              link={{ to: '/catalog', text: 'Весь каталог' }}
+            />
+            <div className={styles.related}>
+              {related.map((p) => (
+                <ProductCard key={p.slug} product={p} />
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
+      {/* ---------- Закреплённая панель на мобильных ---------- */}
+      <div
+        className={[styles.sticky, (orderVisible || footerVisible) && styles.stickyHidden].filter(Boolean).join(' ')}
+        aria-hidden={orderVisible || footerVisible}
+        inert={orderVisible || footerVisible}
+      >
+        <div className={styles.stickyPrice}>
+          <span className={styles.stickyName}>{picked ?? product.name}</span>
+          <span className={styles.stickyValue}>{formatPrice(product.price)}</span>
+        </div>
+        {renderCta(styles.stickyCta, product.status === 'soon' ? 'Узнать' : 'Заказать')}
+      </div>
+    </>
+  )
+}

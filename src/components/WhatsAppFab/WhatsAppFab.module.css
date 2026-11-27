@@ -1,0 +1,49 @@
+.fab {
+  position: fixed;
+  right: 14px;
+  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 54px;
+  height: 54px;
+  border-radius: var(--r-m);
+  background: var(--c-ink);
+  color: var(--c-on-dark);
+  box-shadow: 0 0 0 2px var(--c-bg);
+  transition:
+    transform 220ms var(--ease),
+    opacity 220ms var(--ease),
+    background-color var(--dur) var(--ease);
+}
+
+.fab:hover,
+.fab:active {
+  background: var(--c-accent);
+}
+
+.fab::after {
+  content: '';
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 7px;
+  height: 7px;
+  background: var(--c-accent);
+}
+
+.fab:hover::after {
+  background: var(--c-on-dark);
+}
+
+.hidden {
+  opacity: 0;
+  transform: translateY(16px);
+  pointer-events: none;
+}
+
+@media (min-width: 960px) {
+  .fab {
+    display: none;
+  }
+}

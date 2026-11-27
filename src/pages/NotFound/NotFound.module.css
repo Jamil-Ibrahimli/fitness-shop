@@ -1,0 +1,25 @@
+.wrap {
+  padding-block: 32px var(--section-y);
+  color: var(--c-gray-600);
+}
+
+.big {
+  margin: 8px 0 0 -0.04em;
+  font-size: clamp(8rem, 4rem + 22vw, 20rem);
+  line-height: 0.8;
+  color: var(--c-ink);
+}
+
+.text {
+  max-width: 34ch;
+  margin-top: 24px;
+  font-size: var(--fs-l);
+  color: var(--c-gray-700);
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
