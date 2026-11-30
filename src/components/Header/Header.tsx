@@ -57,9 +57,17 @@ export function Header() {
               </li>
             ))}
           </ul>
-          <a className={styles.waLink} href={waLink(generalMessage)} target="_blank" rel="noopener noreferrer">
-            <WhatsAppIcon size={18} />
-            Yazın
+          <a
+            className={styles.waLink}
+            href={waLink(generalMessage)}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="WhatsApp-da bizə yazın"
+          >
+            <span className={styles.waIcon} aria-hidden="true">
+              <WhatsAppIcon size={20} />
+            </span>
+            <span className={styles.waText}>Bizə yazın</span>
           </a>
         </nav>
 
