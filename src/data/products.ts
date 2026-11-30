@@ -4,7 +4,7 @@ export const categories: Category[] = [
   { id: 'protein', label: 'Protein' },
   { id: 'gainer', label: 'Geyner' },
   { id: 'creatine', label: 'Kreatin' },
-  { id: 'amino', label: 'BCAA və amin turşuları' },
+  { id: 'amino', label: 'BCAA və amin turşuları', short: 'BCAA' },
   { id: 'health', label: 'Sağlamlıq' },
   { id: 'accessories', label: 'Aksesuarlar' },
 ]
@@ -56,6 +56,11 @@ export const products: Product[] = [
     ],
     perServing: { size: '30,4 q', protein: 24, calories: 120, carbs: 3, fat: 1.5, extra: [{ label: 'BCAA', value: '5,5 q' }] },
     isHit: true,
+    featured: true,
+    // ⚠ ПРИМЕР для показа дизайна — заменить реальными числами от друга или удалить эти 3 строки
+    sold: 340,
+    reviews: 128,
+    rating: 4.9,
   },
   {
     slug: 'myprotein-impact-whey',

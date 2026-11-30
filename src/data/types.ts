@@ -11,6 +11,8 @@ export type CategoryId =
 export interface Category {
   id: CategoryId
   label: string
+  /** Короткое название для маленьких плиток на главной (если полное длинное). */
+  short?: string
 }
 
 /** Выбор перед заказом: вкус, цвет, размер. */
@@ -68,6 +70,15 @@ export interface Product {
   perServing?: PerServing
   /** Показывать в «Хитах» на главной. */
   isHit?: boolean
+  /** «Həftənin hiti» — крупный блок на главной. Ставь одному товару. */
+  featured?: boolean
+  /* ---------- показатели доверия для «Həftənin hiti» — ТОЛЬКО реальные числа ---------- */
+  /** Сколько штук продано → «340+ satılıb». */
+  sold?: number
+  /** Сколько положительных отзывов → «128 müsbət rəy». */
+  reviews?: number
+  /** Средняя оценка из 5 → «4,9 ★». */
+  rating?: number
 }
 
 export type GuideIllustration = 'plate' | 'protein' | 'clock' | 'scoops' | 'bolt'

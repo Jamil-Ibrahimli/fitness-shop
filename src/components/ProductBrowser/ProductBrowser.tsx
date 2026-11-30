@@ -22,21 +22,29 @@ interface Props {
    * Главная (simple): только категории, адрес не меняется.
    */
   simple?: boolean
+  /** Главная: категорией управляет страница (плитки категорий выбирают её снаружи). */
+  category?: CategoryId | null
+  onCategoryChange?: (cat: CategoryId | null) => void
+  /** id для якоря — к нему прокручивают плитки категорий. */
+  id?: string
 }
 
 /** Фильтры + список товаров с кнопкой заказа. Используется в каталоге и на мобильной главной. */
-export function ProductBrowser({ simple = false }: Props) {
+export function ProductBrowser({ simple = false, category, onCategoryChange, id }: Props) {
   const [params, setParams] = useSearchParams()
   const [localCat, setLocalCat] = useState<CategoryId | null>(null)
+  const controlled = category !== undefined
 
   const rawCat = params.get('cat')
-  const activeCat: CategoryId | null = simple ? localCat : isCategory(rawCat) ? rawCat : null
+  const simpleCat = controlled ? category : localCat
+  const activeCat: CategoryId | null = simple ? simpleCat : isCategory(rawCat) ? rawCat : null
   const onlyInStock = !simple && params.get('stock') === '1'
 
   const update = (next: { cat?: CategoryId | null; stock?: boolean }) => {
     const cat = next.cat === undefined ? activeCat : next.cat
     if (simple) {
-      setLocalCat(cat)
+      if (controlled) onCategoryChange?.(cat)
+      else setLocalCat(cat)
       return
     }
     const p = new URLSearchParams(params)
@@ -62,29 +70,51 @@ export function ProductBrowser({ simple = false }: Props) {
 
   return (
     <>
-      <div className={styles.filters}>
+      <div className={styles.filters} id={id}>
         <div className={`container ${styles.filtersInner}`}>
-          <div className={styles.chips} role="group" aria-label="Kateqoriyalar">
-            <button
-              type="button"
-              className={styles.chip}
-              aria-pressed={activeCat === null}
-              onClick={() => update({ cat: null })}
-            >
-              Hamısı <span className={styles.count}>{countFor(null)}</span>
-            </button>
-            {usedCategories.map((c) => (
+          {simple ? (
+            // Главная: вместо строки всех категорий — одна плашка с тем, что выбрано (плитками выше)
+            <div className={styles.current} aria-live="polite">
+              <span className={styles.currentChip}>
+                {activeCat ? usedCategories.find((c) => c.id === activeCat)?.label : 'Hamısı'}
+                <span className={styles.count}>{countFor(activeCat)}</span>
+                {activeCat && (
+                  <button
+                    type="button"
+                    className={styles.clear}
+                    onClick={() => update({ cat: null })}
+                    aria-label="Seçimi sıfırla — bütün məhsullar"
+                  >
+                    <svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+                      <path d="M6 6l12 12M18 6L6 18" />
+                    </svg>
+                  </button>
+                )}
+              </span>
+            </div>
+          ) : (
+            <div className={styles.chips} role="group" aria-label="Kateqoriyalar">
               <button
-                key={c.id}
                 type="button"
                 className={styles.chip}
-                aria-pressed={activeCat === c.id}
-                onClick={() => update({ cat: c.id })}
+                aria-pressed={activeCat === null}
+                onClick={() => update({ cat: null })}
               >
-                {c.label} <span className={styles.count}>{countFor(c.id)}</span>
+                Hamısı <span className={styles.count}>{countFor(null)}</span>
               </button>
-            ))}
-          </div>
+              {usedCategories.map((c) => (
+                <button
+                  key={c.id}
+                  type="button"
+                  className={styles.chip}
+                  aria-pressed={activeCat === c.id}
+                  onClick={() => update({ cat: c.id })}
+                >
+                  {c.label} <span className={styles.count}>{countFor(c.id)}</span>
+                </button>
+              ))}
+            </div>
+          )}
 
           {!simple && (
             <label className={styles.toggle}>

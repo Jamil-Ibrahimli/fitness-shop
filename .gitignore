@@ -22,3 +22,6 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# временные материалы дизайна (будут удалены)
+kategoriyalar/

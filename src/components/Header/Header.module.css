@@ -16,9 +16,16 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 8px;
   min-height: var(--tap);
   text-decoration: none;
+}
+
+/* значок-логотип (банка) — высота 40px, на десктопе 46px */
+.logoMark {
+  width: auto;
+  height: 40px;
+  flex-shrink: 0;
 }
 
 .logoWord {
@@ -29,12 +36,10 @@
   letter-spacing: 0.02em;
 }
 
-.logoSq {
-  align-self: flex-end;
-  width: 7px;
-  height: 7px;
-  margin-bottom: 13px;
-  background: var(--c-accent);
+@media (min-width: 768px) {
+  .logoMark {
+    height: 46px;
+  }
 }
 
 .logoSub {
@@ -51,7 +56,8 @@
   color: var(--c-gray-600);
 }
 
-@media (min-width: 400px) {
+/* подпись «idman qidası · bakı» — только когда хватает места рядом со значком */
+@media (min-width: 540px) {
   .logoSub {
     display: inline;
   }

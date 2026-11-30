@@ -69,6 +69,55 @@
   color: var(--c-accent);
 }
 
+/* Главная: одна плашка «что выбрано» вместо прокручиваемой строки */
+.current {
+  display: flex;
+}
+
+.currentChip {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: var(--tap);
+  padding: 0 6px 0 16px;
+  border-radius: 10px;
+  background: var(--c-ink);
+  color: var(--c-on-dark);
+  font-family: var(--ff-display);
+  font-size: 0.9375rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* без крестика — правый отступ как у левого */
+.currentChip:not(:has(button)) {
+  padding-right: 16px;
+}
+
+.currentChip .count {
+  color: var(--c-accent);
+}
+
+.clear {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  margin-left: 2px;
+  border-radius: 8px;
+  color: var(--c-gray-400);
+  transition:
+    background-color var(--dur) var(--ease),
+    color var(--dur) var(--ease);
+}
+
+.clear:hover,
+.clear:active {
+  background: var(--c-ink-2);
+  color: var(--c-on-dark);
+}
+
 /* переключатель */
 .toggle {
   position: relative;

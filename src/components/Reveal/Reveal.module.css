@@ -17,6 +17,7 @@
 .shown {
   opacity: 1;
   transform: none;
+  will-change: auto;
 }
 
 /* «Уменьшить движение» в настройках телефона — без анимации */

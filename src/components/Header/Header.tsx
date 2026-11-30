@@ -28,8 +28,8 @@ export function Header() {
     <header className={[styles.header, open && styles.isOpen].filter(Boolean).join(' ')}>
       <div className={`container ${styles.bar}`}>
         <Link to="/" className={styles.logo} onClick={close} aria-label={`${store.name} — ana səhifə`}>
+          <img className={styles.logoMark} src="/images/logo-header.webp" alt="" width="122" height="132" />
           <span className={styles.logoWord}>{store.name}</span>
-          <span className={styles.logoSq} aria-hidden="true" />
           <span className={styles.logoSub} aria-hidden="true">
             idman qidası · {store.city.toLocaleLowerCase('az')}
           </span>
