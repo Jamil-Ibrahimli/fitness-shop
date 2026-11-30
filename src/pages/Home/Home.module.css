@@ -86,8 +86,6 @@
   display: flex;
   gap: 10px;
   margin-bottom: 16px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--c-ink);
   font-family: var(--ff-display);
   font-size: var(--fs-xs);
   font-weight: 500;
@@ -198,6 +196,8 @@
 
 /* 3. Как заказать */
 .steps {
+  display: grid;
+  gap: 10px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -207,8 +207,10 @@
   display: grid;
   grid-template-columns: 3.5rem 1fr;
   gap: 12px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--c-line);
+  padding: 16px;
+  background: #fff;
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
 }
 
 .stepNum {
@@ -242,7 +244,7 @@
   padding: 12px 14px;
   background: var(--c-ink);
   color: var(--c-on-dark);
-  border-radius: var(--r-s);
+  border-radius: var(--r-card);
   font-family: var(--ff-display);
   font-size: 0.9375rem;
   font-weight: 600;
@@ -256,7 +258,6 @@
   gap: 4px 20px;
   margin-top: 48px;
   padding-block: 16px 40px;
-  border-top: 1px solid var(--c-ink);
 }
 
 .mLinks a {
@@ -370,30 +371,27 @@
 .facts {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  border-top: 1px solid var(--c-ink);
-  border-bottom: 1px solid var(--c-ink);
+  gap: 12px;
+  width: 100%;
+  max-width: var(--max);
+  margin: 24px auto 0;
+  padding: 0 var(--gutter);
   list-style: none;
-  padding: 0;
 }
 
 .facts li {
   display: flex;
   flex-direction: column;
   gap: 4px;
-  padding: 14px var(--gutter);
+  padding: 16px 18px;
+  background: #fff;
+  border-radius: var(--r-card);
+  box-shadow: var(--shadow-card);
   font-family: var(--ff-display);
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.15;
   text-transform: uppercase;
-}
-
-.facts li:nth-child(odd) {
-  border-right: 1px solid var(--c-line);
-}
-
-.facts li:nth-child(-n + 2) {
-  border-bottom: 1px solid var(--c-line);
 }
 
 .factNum {
@@ -409,13 +407,7 @@
   }
 
   .facts li {
-    border-bottom: 0 !important;
-    border-right: 1px solid var(--c-line);
-    padding-block: 20px;
-  }
-
-  .facts li:last-child {
-    border-right: 0;
+    padding: 20px 22px;
   }
 }
 
@@ -578,7 +570,6 @@
 .guideList {
   list-style: none;
   padding: 0;
-  border-top: 1px solid var(--c-ink);
 }
 
 .guideRow {
@@ -586,9 +577,27 @@
   grid-template-columns: 2.25rem 1fr auto;
   align-items: baseline;
   gap: 4px 12px;
-  padding: 18px 0;
-  border-bottom: 1px solid var(--c-line);
+  padding: 18px 16px;
+  border-radius: var(--r-card);
   text-decoration: none;
+  transition:
+    background-color var(--dur) var(--ease),
+    box-shadow var(--dur) var(--ease);
+}
+
+.guideList li + li {
+  border-top: 1px solid rgb(0 0 0 / 0.07);
+}
+
+.guideRow:hover {
+  background: #fff;
+  box-shadow: var(--shadow-card);
+}
+
+/* у соседних строк линия прячется, когда строка подсвечена */
+.guideList li:hover,
+.guideList li:hover + li {
+  border-top-color: transparent;
 }
 
 .guideNum {
@@ -643,7 +652,7 @@
 
   .guideRow {
     grid-template-columns: 3rem 1fr auto 24px;
-    padding: 22px 0;
+    padding: 22px 20px;
   }
 
   .guideArrow {
@@ -676,8 +685,6 @@
 .helpRail {
   display: flex;
   gap: 12px;
-  padding-bottom: 10px;
-  border-bottom: 1px solid var(--c-ink);
   font-family: var(--ff-display);
   font-size: var(--fs-xs);
   font-weight: 500;
