@@ -1,18 +1,14 @@
-const nf = new Intl.NumberFormat('ru-RU')
+/**
+ * Числа по-азербайджански: дробная часть через запятую (1,5), тысячи — неразрывным пробелом (2 760).
+ * Не через Intl: браузеры по-разному знают формат 'az-AZ' (Chrome ставит точку вместо запятой).
+ */
+export function formatNumber(value: number): string {
+  const sign = value < 0 ? '-' : ''
+  const [int, dec] = String(Math.abs(value)).split('.')
+  const grouped = int.replace(/\B(?=(\d{3})+(?!\d))/g, ' ')
+  return sign + grouped + (dec ? `,${dec}` : '')
+}
 
 export function formatPrice(value: number): string {
-  return `${nf.format(value)} ₼`
-}
-
-export function formatNumber(value: number): string {
-  return nf.format(value)
-}
-
-/** plural(3, ['товар', 'товара', 'товаров']) → 'товара' */
-export function plural(n: number, forms: [string, string, string]): string {
-  const mod10 = n % 10
-  const mod100 = n % 100
-  if (mod10 === 1 && mod100 !== 11) return forms[0]
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return forms[1]
-  return forms[2]
+  return `${formatNumber(value)} ₼`
 }

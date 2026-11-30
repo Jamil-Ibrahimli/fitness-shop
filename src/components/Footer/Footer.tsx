@@ -12,12 +12,12 @@ export function Footer() {
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.about}>
-            <p className={styles.caps}>О магазине</p>
+            <p className={styles.caps}>Mağaza haqqında</p>
             <p className={styles.text}>{store.description}</p>
           </div>
 
-          <nav className={styles.col} aria-label="Разделы сайта">
-            <p className={styles.caps}>Разделы</p>
+          <nav className={styles.col} aria-label="Saytın bölmələri">
+            <p className={styles.caps}>Bölmələr</p>
             <ul className={styles.list}>
               {navItems.map((item) => (
                 <li key={item.to}>
@@ -28,7 +28,7 @@ export function Footer() {
           </nav>
 
           <div className={styles.col}>
-            <p className={styles.caps}>Связь</p>
+            <p className={styles.caps}>Əlaqə</p>
             <ul className={styles.list}>
               <li>
                 <a href={waLink(generalMessage)} target="_blank" rel="noopener noreferrer">
@@ -58,7 +58,7 @@ export function Footer() {
           <span>
             © {year} {store.name}, {store.city}
           </span>
-          <span>Информация на сайте — не медицинская рекомендация</span>
+          <span>Saytdakı məlumat tibbi tövsiyə deyil</span>
         </div>
       </div>
     </footer>

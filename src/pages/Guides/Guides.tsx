@@ -9,8 +9,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0')
 
 export function Guides() {
   usePageMeta(
-    'Гайды',
-    'Короткие гайды про питание и спортпит: как худеть без голодовок, сколько белка нужно, протеин, гейнер, креатин.',
+    'Bələdçilər',
+    'Qidalanma və idman qidası haqqında qısa bələdçilər: aclıqsız arıqlamaq, nə qədər zülal lazımdır, protein, geyner, kreatin.',
   )
 
   const [first, ...rest] = guides
@@ -19,17 +19,17 @@ export function Guides() {
     <>
       <section className={`container ${styles.head}`}>
         <p className={`caps ${styles.kicker}`}>
-          <span className={styles.accent}>Гайды</span> · {guides.length} тем
+          <span className={styles.accent}>Bələdçilər</span> · {guides.length} mövzu
         </p>
         <div className={styles.headGrid}>
-          <h1 className={styles.title}>Гайды</h1>
+          <h1 className={styles.title}>Bələdçilər</h1>
           <p className={styles.intro}>
-            Отвечаю на то, что спрашивают чаще всего. По пунктам, без воды — каждый читается за пару минут.
+            Ən çox verilən sualların cavabları. Bənd-bənd, artıq söz olmadan — hər biri bir-iki dəqiqəyə oxunur.
           </p>
         </div>
       </section>
 
-      <section className="container" aria-label="Список гайдов">
+      <section className="container" aria-label="Bələdçilərin siyahısı">
         <Link to={`/guides/${first.slug}`} className={styles.featured}>
           <div className={styles.featuredArt}>
             <GuideIllustration kind={first.illustration} />
@@ -37,12 +37,12 @@ export function Guides() {
           <div className={styles.featuredText}>
             <p className={styles.meta}>
               <span className={styles.num}>01</span>
-              <span>{first.readMinutes} мин</span>
+              <span>{first.readMinutes} dəq</span>
             </p>
             <h2 className={styles.featuredTitle}>{first.title}</h2>
             <p className={styles.lead}>{first.lead}</p>
             <span className={styles.more}>
-              Читать
+              Oxuyun
               <ArrowIcon size={16} />
             </span>
           </div>
@@ -56,7 +56,7 @@ export function Guides() {
                 <span className={styles.rowBody}>
                   <span className={styles.rowTitle}>{g.title}</span>
                   <span className={styles.rowLead}>{g.lead}</span>
-                  <span className={styles.rowMin}>{g.readMinutes} мин</span>
+                  <span className={styles.rowMin}>{g.readMinutes} dəq</span>
                 </span>
                 <span className={styles.thumb}>
                   <GuideIllustration kind={g.illustration} />

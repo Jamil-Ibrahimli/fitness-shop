@@ -17,26 +17,23 @@ import styles from './Calculator.module.css'
 type NumField = 'age' | 'height' | 'weight'
 
 const limits: Record<NumField, { min: number; max: number; label: string; unit: string; placeholder: string }> = {
-  age: { min: 14, max: 90, label: 'Возраст', unit: 'лет', placeholder: '30' },
-  height: { min: 120, max: 230, label: 'Рост', unit: 'см', placeholder: '175' },
-  weight: { min: 35, max: 250, label: 'Вес', unit: 'кг', placeholder: '75' },
+  age: { min: 14, max: 90, label: 'Yaş', unit: 'yaş', placeholder: '30' },
+  height: { min: 120, max: 230, label: 'Boy', unit: 'sm', placeholder: '175' },
+  weight: { min: 35, max: 250, label: 'Çəki', unit: 'kq', placeholder: '75' },
 }
 
 /** Пример дневного рациона для подсказки про белок. */
 const foodExample = [
-  { name: '3 яйца', protein: 18 },
-  { name: '150 г куриной грудки', protein: 35 },
-  { name: '200 г творога 5%', protein: 34 },
+  { name: '3 yumurta', protein: 18 },
+  { name: '150 q toyuq döşü', protein: 35 },
+  { name: '200 q 5%-li kəsmik', protein: 34 },
 ]
 const foodProtein = foodExample.reduce((sum, f) => sum + f.protein, 0)
 const SHAKE_PROTEIN = 24
 
 function shakesText(n: number): string {
-  if (n === 1) return 'один шейк'
-  const mod10 = n % 10
-  const mod100 = n % 100
-  if (mod10 >= 2 && mod10 <= 4 && (mod100 < 12 || mod100 > 14)) return `${n} шейка`
-  return `${n} шейков`
+  // в азербайджанском после числа существительное не меняется
+  return `${n} porsiya`
 }
 
 function sameInput(a: CalcInput, b: CalcInput | null): boolean {
@@ -60,8 +57,8 @@ function parse(value: string, field: NumField): number | null {
 
 export function Calculator() {
   usePageMeta(
-    'Калькулятор калорий и белка',
-    'Посчитай норму калорий по формуле Миффлина–Сан Жеора и норму белка для похудения, поддержания или набора массы.',
+    'Kalori və zülal kalkulyatoru',
+    'Mifflin–San Jeor düsturu ilə kalori normanızı və arıqlamaq, çəkini saxlamaq və ya çəki yığmaq üçün zülal normanızı hesablayın.',
   )
 
   const uid = useId()
@@ -108,20 +105,20 @@ export function Calculator() {
     if (parsed[f] !== null) return null
     if (!touched && !(blurred[f] && values[f])) return null
     const { min, max } = limits[f]
-    return `Введи число от ${min} до ${max}`
+    return `${min}–${max} arası rəqəm daxil edin`
   }
 
   return (
     <>
       <section className={`container ${styles.head}`}>
         <p className={`caps ${styles.kicker}`}>
-          <span className={styles.accent}>Калькулятор</span> · калории и белок
+          <span className={styles.accent}>Kalkulyator</span> · kalori və zülal
         </p>
         <div className={styles.headGrid}>
-          <h1 className={styles.title}>Сколько тебе есть</h1>
+          <h1 className={styles.title}>Nə qədər yeməlisiniz</h1>
           <p className={styles.intro}>
-            Шесть полей — и ты знаешь свою норму калорий и белка на день. Считаем по формуле Миффлина–Сан Жеора, она
-            точнее старых таблиц.
+            Altı sahə — və gündəlik kalori və zülal normanızı biləcəksiniz. Mifflin–San Jeor düsturu ilə
+            hesablayırıq, köhnə cədvəllərdən daha dəqiqdir.
           </p>
         </div>
       </section>
@@ -131,13 +128,13 @@ export function Calculator() {
           {/* Пол */}
           <fieldset className={styles.group}>
             <legend className={styles.legend}>
-              <span className={styles.step}>01</span> Пол
+              <span className={styles.step}>01</span> Cins
             </legend>
             <div className={styles.segment}>
               {(
                 [
-                  ['male', 'Мужской'],
-                  ['female', 'Женский'],
+                  ['male', 'Kişi'],
+                  ['female', 'Qadın'],
                 ] as const
               ).map(([id, label]) => (
                 <label key={id} className={styles.segOption}>
@@ -151,7 +148,7 @@ export function Calculator() {
           {/* Параметры */}
           <fieldset className={styles.group}>
             <legend className={styles.legend}>
-              <span className={styles.step}>02</span> Параметры
+              <span className={styles.step}>02</span> Parametrlər
             </legend>
             <div className={styles.numbers}>
               {(Object.keys(limits) as NumField[]).map((f) => {
@@ -193,7 +190,7 @@ export function Calculator() {
           {/* Активность */}
           <fieldset className={styles.group}>
             <legend className={styles.legend}>
-              <span className={styles.step}>03</span> Активность
+              <span className={styles.step}>03</span> Fəallıq
             </legend>
             <div className={styles.activity}>
               {activityLevels.map((a) => (
@@ -216,7 +213,7 @@ export function Calculator() {
           {/* Цель */}
           <fieldset className={styles.group}>
             <legend className={styles.legend}>
-              <span className={styles.step}>04</span> Цель
+              <span className={styles.step}>04</span> Məqsəd
             </legend>
             <div className={`${styles.segment} ${styles.segment3}`}>
               {goals.map((g) => (
@@ -229,12 +226,12 @@ export function Calculator() {
           </fieldset>
 
           <button type="submit" className={styles.submit}>
-            Посчитать
+            Hesablayın
             <ArrowIcon />
           </button>
           {touched && !valid && (
             <p className={styles.formError} role="alert">
-              Проверь возраст, рост и вес — без них не посчитать.
+              Yaşı, boyu və çəkini yoxlayın — onlarsız hesablamaq olmur.
             </p>
           )}
         </form>
@@ -248,48 +245,48 @@ export function Calculator() {
           aria-labelledby={`${uid}-res`}
         >
           <p id={`${uid}-res`} className={styles.resCaps}>
-            Твоя норма{result && ` · ${goalInfo.label.toLowerCase()}`}
+            Normanız{result && ` · ${goalInfo.label.toLocaleLowerCase('az')}`}
           </p>
 
           {result ? (
             <>
               {stale && (
-                <p className={styles.resStale}>Данные изменились — нажми «Посчитать», чтобы обновить.</p>
+                <p className={styles.resStale}>Məlumatlar dəyişib — yeniləmək üçün «Hesablayın» düyməsinə basın.</p>
               )}
               <p className={[styles.resBig, stale && styles.resDim].filter(Boolean).join(' ')}>
                 <span className={styles.resValue}>{formatNumber(result.target)}</span>
-                <span className={styles.resUnit}>ккал в день</span>
+                <span className={styles.resUnit}>kkal / gün</span>
               </p>
               <p className={styles.resNote}>{goalInfo.note}</p>
 
               <dl className={[styles.resTable, stale && styles.resDim].filter(Boolean).join(' ')}>
                 <div>
-                  <dt>Белок</dt>
+                  <dt>Zülal</dt>
                   <dd>
                     <b>
                       {result.proteinMin}–{result.proteinMax}
                     </b>{' '}
-                    г
+                    q
                   </dd>
                 </div>
                 <div>
-                  <dt>Поддержание веса</dt>
-                  <dd>{formatNumber(result.maintenance)} ккал</dd>
+                  <dt>Çəkini saxlamaq</dt>
+                  <dd>{formatNumber(result.maintenance)} kkal</dd>
                 </div>
                 <div>
-                  <dt>Базовый обмен</dt>
-                  <dd>{formatNumber(result.bmr)} ккал</dd>
+                  <dt>Bazal mübadilə</dt>
+                  <dd>{formatNumber(result.bmr)} kkal</dd>
                 </div>
               </dl>
-              <p className={styles.resSmall}>Белок — 1,6–2,2 г на килограмм веса. Остальное добирай углеводами и жирами.</p>
+              <p className={styles.resSmall}>Zülal — hər kiloqram çəkiyə 1,6–2,2 q. Qalanını karbohidrat və yağlarla tamamlayın.</p>
             </>
           ) : (
             <>
               <p className={styles.resBig}>
                 <span className={`${styles.resValue} ${styles.resEmpty}`}>—</span>
-                <span className={styles.resUnit}>ккал в день</span>
+                <span className={styles.resUnit}>kkal / gün</span>
               </p>
-              <p className={styles.resNote}>Заполни поля и нажми «Посчитать» — результат появится здесь.</p>
+              <p className={styles.resNote}>Sahələri doldurun və «Hesablayın» düyməsinə basın — nəticə burada görünəcək.</p>
             </>
           )}
         </section>
@@ -299,30 +296,30 @@ export function Calculator() {
       <section className={`container ${styles.tip}`} aria-labelledby={`${uid}-tip`}>
         <div className={styles.tipGrid}>
           <h2 id={`${uid}-tip`} className={styles.tipTitle}>
-            Как добрать белок
+            Zülalı necə tamamlamalı
           </h2>
           <div className={styles.tipBody}>
             <p>
-              Обычный день: {foodExample.map((f) => `${f.name} (${f.protein} г)`).join(', ')} — это около{' '}
-              {foodProtein} г белка.
+              Adi gün: {foodExample.map((f) => `${f.name} (${f.protein} q)`).join(', ')} — təxminən{' '}
+              {foodProtein} q zülal.
               {result &&
                 (missing > 0
-                  ? ` До твоей нормы не хватает примерно ${missing} г — это ${shakesText(shakes)} протеина по ${SHAKE_PROTEIN} г.`
-                  : ' Твою норму можно закрыть обычной едой — протеин тут просто для удобства.')}
+                  ? ` Normanıza təxminən ${missing} q çatmır — bu, ${shakesText(shakes)} proteindir (hər biri ${SHAKE_PROTEIN} q).`
+                  : ' Normanızı adi yeməklə ödəmək olar — protein burada sadəcə rahatlıq üçündür.')}
             </p>
             <p>
-              Протеин — не обязательная добавка, а удобный способ добрать белок, когда еды не хватает или нет времени
-              готовить.
+              Protein mütləq lazım olan əlavə deyil — yemək çatmayanda və ya bişirməyə vaxt olmayanda zülalı
+              tamamlamağın rahat yoludur.
             </p>
             <Link to="/catalog?cat=protein" className={styles.tipLink}>
-              Протеин в каталоге
+              Kataloqda protein
               <ArrowIcon size={16} />
             </Link>
           </div>
         </div>
         <p className={styles.disclaimer}>
-          Это ориентир по формуле, а не медицинская рекомендация. При болезнях, беременности и в подростковом возрасте
-          сначала посоветуйся с врачом.
+          Bu, düstura əsaslanan istiqamətdir, tibbi tövsiyə deyil. Xəstəlik, hamiləlik və yeniyetməlik dövründə
+          əvvəlcə həkimlə məsləhətləşin.
         </p>
       </section>
     </>

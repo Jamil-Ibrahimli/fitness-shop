@@ -15,7 +15,7 @@ export function Layout() {
   return (
     <div className={styles.shell}>
       <a href="#main" className="skip-link">
-        К содержимому
+        Məzmuna keçin
       </a>
       <Header />
       <main id="main" className={styles.main}>

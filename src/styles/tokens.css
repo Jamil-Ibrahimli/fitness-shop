@@ -15,7 +15,7 @@
 
   /* Шрифты */
   --ff-display: 'Oswald Variable', 'Arial Narrow', sans-serif;
-  --ff-body: 'Golos Text Variable', 'Segoe UI', Roboto, sans-serif;
+  --ff-body: 'IBM Plex Sans Variable', 'Segoe UI', Roboto, sans-serif;
 
   /* Шкала (mobile-first, растёт до десктопа) */
   --fs-xs: 0.75rem; /* 12 — подписи капсом */
@@ -28,7 +28,7 @@
   --fs-display: clamp(3.5rem, 1.8rem + 9vw, 9.5rem);
   --fs-giant: clamp(5rem, 2.5rem + 13vw, 13rem);
 
-  --lh-tight: 0.92;
+  --lh-tight: 1.02; /* не плотнее: у азербайджанской «İ» точка над буквой */
   --lh-head: 1.05;
   --lh-body: 1.55;
   --ls-caps: 0.12em;

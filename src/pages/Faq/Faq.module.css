@@ -13,7 +13,7 @@
 .title {
   margin: 16px 0 0 -0.03em;
   font-size: clamp(4rem, 1.5rem + 12vw, 11rem);
-  line-height: 0.82;
+  line-height: 0.95;
 }
 
 .layout {

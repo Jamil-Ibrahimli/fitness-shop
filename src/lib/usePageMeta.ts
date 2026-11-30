@@ -1,7 +1,7 @@
 import { useEffect } from 'react'
 import { store } from '../data/store'
 
-const SUFFIX = `${store.name} — спортпит, ${store.city}`
+const SUFFIX = `${store.name} — idman qidası, ${store.city}`
 
 /** Ставит title и meta description для текущей страницы. */
 export function usePageMeta(title: string | null, description: string): void {

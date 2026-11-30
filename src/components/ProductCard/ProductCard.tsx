@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom'
 import type { Product } from '../../data/types'
 import { formatPrice } from '../../lib/format'
+import { capsLang } from '../../lib/product'
 import { quickOrderLink } from '../../lib/whatsapp'
 import { WhatsAppIcon } from '../Icons/Icons'
 import { ProductImage } from '../ProductImage/ProductImage'
@@ -19,8 +20,8 @@ interface Props {
 }
 
 export function ProductCard({ product, withShort = false, large = false, withOrder = false, className }: Props) {
-  const meta = [product.weight, product.servings && `${product.servings} порц.`].filter(Boolean).join(' · ')
-  const orderLabel = product.status === 'soon' ? 'Узнать о поступлении' : 'Заказать в WhatsApp'
+  const meta = [product.weight, product.servings && `${product.servings} porsiya`].filter(Boolean).join(' · ')
+  const orderLabel = product.status === 'soon' ? 'Nə vaxt olacaq?' : 'WhatsApp-da sifariş edin'
 
   return (
     <article className={[styles.card, large && styles.large, className].filter(Boolean).join(' ')}>
@@ -30,8 +31,14 @@ export function ProductCard({ product, withShort = false, large = false, withOrd
           <StatusBadge status={product.status} short className={styles.badge} />
         </div>
         <div className={styles.body}>
-          {product.brand && <p className={styles.brand}>{product.brand}</p>}
-          <h3 className={styles.name}>{product.name}</h3>
+          {product.brand && (
+            <p className={styles.brand} lang={capsLang(product.brand)}>
+              {product.brand}
+            </p>
+          )}
+          <h3 className={styles.name} lang={capsLang(product.name)}>
+            {product.name}
+          </h3>
           {withShort && product.short && <p className={styles.short}>{product.short}</p>}
           <div className={styles.foot}>
             <span className={styles.price}>{formatPrice(product.price)}</span>

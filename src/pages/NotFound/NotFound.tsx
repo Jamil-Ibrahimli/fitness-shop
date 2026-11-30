@@ -4,20 +4,20 @@ import { usePageMeta } from '../../lib/usePageMeta'
 import styles from './NotFound.module.css'
 
 export function NotFound() {
-  usePageMeta('Страница не найдена', 'Такой страницы нет. Загляни в каталог или на главную.')
+  usePageMeta('Səhifə tapılmadı', 'Belə səhifə yoxdur. Kataloqa və ya ana səhifəyə keçin.')
 
   return (
     <section className={`container ${styles.wrap}`}>
-      <p className="caps">Ошибка 404</p>
+      <p className="caps">Xəta 404</p>
       <h1 className={styles.big}>404</h1>
-      <p className={styles.text}>Такой страницы нет. Возможно, товар убрали или ссылка с опечаткой.</p>
+      <p className={styles.text}>Belə səhifə yoxdur. Ola bilsin, məhsul silinib və ya linkdə səhv var.</p>
       <div className={styles.actions}>
         <Button to="/catalog">
-          В каталог
+          Kataloqa
           <ArrowIcon />
         </Button>
         <Button to="/" variant="outline">
-          На главную
+          Ana səhifəyə
         </Button>
       </div>
     </section>

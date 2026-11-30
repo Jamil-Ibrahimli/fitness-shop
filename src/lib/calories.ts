@@ -3,17 +3,17 @@ export type Goal = 'lose' | 'maintain' | 'gain'
 export type ActivityId = 'min' | 'light' | 'moderate' | 'high' | 'extreme'
 
 export const activityLevels: { id: ActivityId; label: string; hint: string; factor: number }[] = [
-  { id: 'min', label: 'Почти не двигаюсь', hint: 'Офис, тренировок нет', factor: 1.2 },
-  { id: 'light', label: 'Немного', hint: '1–3 тренировки в неделю', factor: 1.375 },
-  { id: 'moderate', label: 'Средне', hint: '3–5 тренировок в неделю', factor: 1.55 },
-  { id: 'high', label: 'Много', hint: '6–7 тренировок в неделю', factor: 1.725 },
-  { id: 'extreme', label: 'Очень много', hint: 'Физическая работа + спорт', factor: 1.9 },
+  { id: 'min', label: 'Demək olar ki, hərəkət etmirəm', hint: 'Ofis işi, məşq yoxdur', factor: 1.2 },
+  { id: 'light', label: 'Az', hint: 'Həftədə 1–3 məşq', factor: 1.375 },
+  { id: 'moderate', label: 'Orta', hint: 'Həftədə 3–5 məşq', factor: 1.55 },
+  { id: 'high', label: 'Çox', hint: 'Həftədə 6–7 məşq', factor: 1.725 },
+  { id: 'extreme', label: 'Çox yüksək', hint: 'Fiziki iş + idman', factor: 1.9 },
 ]
 
 export const goals: { id: Goal; label: string; factor: number; note: string }[] = [
-  { id: 'lose', label: 'Похудеть', factor: 0.85, note: 'Дефицит 15% — худеешь без голода и срывов.' },
-  { id: 'maintain', label: 'Поддерживать', factor: 1, note: 'Держишь вес и спокойно прогрессируешь в зале.' },
-  { id: 'gain', label: 'Набрать', factor: 1.1, note: 'Профицит 10% — растут мышцы, а не живот.' },
+  { id: 'lose', label: 'Arıqlamaq', factor: 0.85, note: '15% defisit — aclıq və pozulma olmadan arıqlayırsınız.' },
+  { id: 'maintain', label: 'Saxlamaq', factor: 1, note: 'Çəkinizi saxlayır, zalda sakit irəliləyirsiniz.' },
+  { id: 'gain', label: 'Çəki yığmaq', factor: 1.1, note: '10% profisit — qarın deyil, əzələ böyüyür.' },
 ]
 
 export interface CalcInput {

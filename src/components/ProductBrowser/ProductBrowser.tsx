@@ -64,14 +64,14 @@ export function ProductBrowser({ simple = false }: Props) {
     <>
       <div className={styles.filters}>
         <div className={`container ${styles.filtersInner}`}>
-          <div className={styles.chips} role="group" aria-label="Категории">
+          <div className={styles.chips} role="group" aria-label="Kateqoriyalar">
             <button
               type="button"
               className={styles.chip}
               aria-pressed={activeCat === null}
               onClick={() => update({ cat: null })}
             >
-              Все <span className={styles.count}>{countFor(null)}</span>
+              Hamısı <span className={styles.count}>{countFor(null)}</span>
             </button>
             {usedCategories.map((c) => (
               <button
@@ -90,15 +90,15 @@ export function ProductBrowser({ simple = false }: Props) {
             <label className={styles.toggle}>
               <input type="checkbox" checked={onlyInStock} onChange={(e) => update({ stock: e.target.checked })} />
               <span className={styles.switch} aria-hidden="true" />
-              Только в наличии
+              Yalnız stokda olanlar
             </label>
           )}
         </div>
       </div>
 
-      <section className="container" aria-label="Товары">
+      <section className={['container', simple && styles.simple].filter(Boolean).join(' ')} aria-label="Məhsullar">
         <p className={styles.result} aria-live="polite">
-          Показано: {visible.length}
+          Göstərilir: {visible.length}
         </p>
 
         {visible.length > 0 ? (
@@ -110,21 +110,22 @@ export function ProductBrowser({ simple = false }: Props) {
                   <ProductCard product={p} large withShort withOrder />
                 </Reveal>
               ) : (
-                <ProductCard key={p.slug} product={p} large withShort withOrder />
+                // Каталог: компактная карточка, заказ — на странице товара (там выбирают вкус)
+                <ProductCard key={p.slug} product={p} />
               ),
             )}
           </div>
         ) : (
           <div className={styles.empty}>
-            <p className={styles.emptyTitle}>Сейчас на месте ничего нет</p>
-            <p>Но почти всё можно привезти под заказ за 5–7 дней. Сними фильтр или напиши — подскажем.</p>
+            <p className={styles.emptyTitle}>Hazırda stokda heç nə yoxdur</p>
+            <p>Amma demək olar ki, hər şeyi 5–7 günə sifarişlə gətirə bilərik. Filtri götürün və ya yazın — kömək edək.</p>
             <div className={styles.emptyActions}>
               <Button variant="outline" onClick={() => update({ stock: false })}>
-                Показать всё
+                Hamısını göstər
               </Button>
               <Button href={waLink(generalMessage)}>
                 <WhatsAppIcon size={18} />
-                Написать
+                Yazın
               </Button>
             </div>
           </div>

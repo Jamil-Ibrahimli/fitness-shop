@@ -27,15 +27,15 @@ export function Header() {
   return (
     <header className={[styles.header, open && styles.isOpen].filter(Boolean).join(' ')}>
       <div className={`container ${styles.bar}`}>
-        <Link to="/" className={styles.logo} onClick={close} aria-label={`${store.name} — на главную`}>
+        <Link to="/" className={styles.logo} onClick={close} aria-label={`${store.name} — ana səhifə`}>
           <span className={styles.logoWord}>{store.name}</span>
           <span className={styles.logoSq} aria-hidden="true" />
           <span className={styles.logoSub} aria-hidden="true">
-            спортпит · {store.city.toLowerCase()}
+            idman qidası · {store.city.toLocaleLowerCase('az')}
           </span>
         </Link>
 
-        <nav className={styles.desktopNav} aria-label="Основное меню">
+        <nav className={styles.desktopNav} aria-label="Əsas menyu">
           <ul className={styles.navList}>
             {navItems.map((item) => (
               <li key={item.to}>
@@ -50,7 +50,7 @@ export function Header() {
           </ul>
           <a className={styles.waLink} href={waLink(generalMessage)} target="_blank" rel="noopener noreferrer">
             <WhatsAppIcon size={18} />
-            Написать
+            Yazın
           </a>
         </nav>
 
@@ -61,17 +61,17 @@ export function Header() {
           aria-controls="mobile-menu"
           onClick={() => setOpen((v) => !v)}
         >
-          <span>{open ? 'Закрыть' : 'Меню'}</span>
+          <span>{open ? 'Bağla' : 'Menyu'}</span>
           <span className={styles.burger} aria-hidden="true" />
         </button>
       </div>
 
       <div id="mobile-menu" className={`${styles.panel} dark-grain`} hidden={!open}>
-        <nav className="container" aria-label="Мобильное меню">
+        <nav className="container" aria-label="Mobil menyu">
           <ol className={styles.panelList}>
             <li>
               <NavLink to="/" end onClick={close} className={styles.panelLink}>
-                <span className={styles.panelNum}>00</span>Главная
+                <span className={styles.panelNum}>00</span>Ana səhifə
               </NavLink>
             </li>
             {navItems.map((item, i) => (
@@ -86,7 +86,7 @@ export function Header() {
           <div className={styles.panelFoot}>
             <a className={styles.panelWa} href={waLink(generalMessage)} target="_blank" rel="noopener noreferrer">
               <WhatsAppIcon size={20} />
-              Написать в WhatsApp
+              WhatsApp-da yazın
             </a>
             <p className={styles.panelHours}>{store.hours}</p>
           </div>

@@ -9,7 +9,7 @@ import { VariantPicker } from '../../components/VariantPicker/VariantPicker'
 import { getCategoryLabel, getProduct, products, statusHints } from '../../data/products'
 import type { NutritionFact, Product as ProductType } from '../../data/types'
 import { formatNumber, formatPrice } from '../../lib/format'
-import { fullName } from '../../lib/product'
+import { capsLang, fullName } from '../../lib/product'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { orderLink } from '../../lib/whatsapp'
 import { NotFound } from '../NotFound/NotFound'
@@ -27,17 +27,17 @@ function nutritionRows(p: ProductType): NutritionFact[] {
   const s = p.perServing
   if (!s) return []
   const rows: NutritionFact[] = []
-  if (s.calories !== undefined) rows.push({ label: 'Калории', value: `${formatNumber(s.calories)} ккал` })
-  if (s.protein !== undefined) rows.push({ label: 'Белок', value: `${formatNumber(s.protein)} г` })
-  if (s.carbs !== undefined) rows.push({ label: 'Углеводы', value: `${formatNumber(s.carbs)} г` })
-  if (s.fat !== undefined) rows.push({ label: 'Жиры', value: `${formatNumber(s.fat)} г` })
+  if (s.calories !== undefined) rows.push({ label: 'Kalori', value: `${formatNumber(s.calories)} kkal` })
+  if (s.protein !== undefined) rows.push({ label: 'Zülal', value: `${formatNumber(s.protein)} q` })
+  if (s.carbs !== undefined) rows.push({ label: 'Karbohidrat', value: `${formatNumber(s.carbs)} q` })
+  if (s.fat !== undefined) rows.push({ label: 'Yağ', value: `${formatNumber(s.fat)} q` })
   return [...rows, ...(s.extra ?? [])]
 }
 
 function ProductView({ product }: { product: ProductType }) {
   usePageMeta(
     `${product.name} — ${formatPrice(product.price)}`,
-    [`${fullName(product)}${product.weight ? `, ${product.weight}` : ''}.`, product.short, 'Заказ в WhatsApp.']
+    [`${fullName(product)}${product.weight ? `, ${product.weight}` : ''}.`, product.short, 'Sifariş WhatsApp-da.']
       .filter(Boolean)
       .join(' '),
   )
@@ -73,13 +73,13 @@ function ProductView({ product }: { product: ProductType }) {
   }
 
   const askForVariant = () => {
-    setError(`Сначала выбери ${product.variants?.label ?? 'вариант'} — так мы сразу поймём, что везти.`)
+    setError(`Əvvəlcə ${product.variants?.label ?? 'variant'} seçin — nəyi gətirəcəyimizi dərhal bilək.`)
     const el = orderRef.current
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     el?.querySelector<HTMLInputElement>('input[type="radio"]')?.focus({ preventScroll: true })
   }
 
-  const ctaLabel = product.status === 'soon' ? 'Узнать о поступлении' : 'Заказать в WhatsApp'
+  const ctaLabel = product.status === 'soon' ? 'Nə vaxt olacaq?' : 'WhatsApp-da sifariş edin'
 
   const renderCta = (className: string, label = ctaLabel) =>
     ready ? (
@@ -98,7 +98,7 @@ function ProductView({ product }: { product: ProductType }) {
   const s = product.perServing
   const hero =
     s?.protein !== undefined
-      ? { value: formatNumber(s.protein), unit: 'г', label: 'белка в порции' }
+      ? { value: formatNumber(s.protein), unit: 'q', label: 'porsiyada zülal' }
       : s?.extra?.[0]
         ? { value: s.extra[0].value.replace(/\s.*$/, ''), unit: s.extra[0].value.replace(/^\S+\s?/, ''), label: s.extra[0].label }
         : null
@@ -115,13 +115,13 @@ function ProductView({ product }: { product: ProductType }) {
   const nextNum = () => String(++sectionNum).padStart(2, '0')
 
   const categoryLabel = getCategoryLabel(product.category)
-  const meta = [product.weight, product.servings && `${product.servings} порций`].filter(Boolean)
+  const meta = [product.weight, product.servings && `${product.servings} porsiya`].filter(Boolean)
 
   return (
     <>
       <div className={`container ${styles.top}`}>
-        <nav aria-label="Навигация" className={styles.crumbs}>
-          <Link to="/catalog">Каталог</Link>
+        <nav aria-label="Naviqasiya" className={styles.crumbs}>
+          <Link to="/catalog">Kataloq</Link>
           <span aria-hidden="true">/</span>
           <Link to={`/catalog?cat=${product.category}`}>{categoryLabel}</Link>
         </nav>
@@ -132,8 +132,14 @@ function ProductView({ product }: { product: ProductType }) {
           </div>
 
           <div className={styles.info}>
-            {product.brand && <p className={styles.brand}>{product.brand}</p>}
-            <h1 className={styles.title}>{product.name}</h1>
+            {product.brand && (
+              <p className={styles.brand} lang={capsLang(product.brand)}>
+                {product.brand}
+              </p>
+            )}
+            <h1 className={styles.title} lang={capsLang(product.name)}>
+              {product.name}
+            </h1>
             {meta.length > 0 && (
               <p className={styles.meta}>{meta.join(' · ')}</p>
             )}
@@ -151,7 +157,7 @@ function ProductView({ product }: { product: ProductType }) {
                 <VariantPicker variants={product.variants} value={picked} onChange={pick} error={error} />
               )}
               {renderCta(styles.cta)}
-              <p className={styles.ctaNote}>Откроется WhatsApp с готовым сообщением. Предоплата не нужна.</p>
+              <p className={styles.ctaNote}>Hazır mesajla WhatsApp açılacaq. Ön ödəniş tələb olunmur.</p>
             </div>
           </div>
         </div>
@@ -161,7 +167,7 @@ function ProductView({ product }: { product: ProductType }) {
       {s && showNutrition && (
         <section className={styles.section} aria-labelledby="nutrition-title">
           <div className="container">
-            <SectionHead id="nutrition-title" num={nextNum()} label={`Порция — ${s.size}`} title="Что внутри" />
+            <SectionHead id="nutrition-title" num={nextNum()} label={`Porsiya — ${s.size}`} title="Tərkibi" />
             <div className={styles.nutrition}>
               {hero && (
                 <p className={styles.bigFigure}>
@@ -181,7 +187,7 @@ function ProductView({ product }: { product: ProductType }) {
                 ))}
                 {product.servings && (
                   <div className={styles.tableRow}>
-                    <dt>Порций в упаковке</dt>
+                    <dt>Qutuda porsiya</dt>
                     <dd>{product.servings}</dd>
                   </div>
                 )}
@@ -195,7 +201,7 @@ function ProductView({ product }: { product: ProductType }) {
       {hasNote && (
         <section className={styles.section} aria-labelledby="note-title">
           <div className="container">
-            <SectionHead id="note-title" num={nextNum()} label="Описание" title="О товаре" />
+            <SectionHead id="note-title" num={nextNum()} label="Təsvir" title="Məhsul haqqında" />
             <div className={styles.note}>
               {product.note?.map((t) => (
                 <p key={t}>{t}</p>
@@ -212,9 +218,9 @@ function ProductView({ product }: { product: ProductType }) {
             <SectionHead
               id="related-title"
               num={nextNum()}
-              label="Ещё посмотреть"
-              title="С этим берут"
-              link={{ to: '/catalog', text: 'Весь каталог' }}
+              label="Baxmağa dəyər"
+              title="Bununla birlikdə alırlar"
+              link={{ to: '/catalog', text: 'Bütün kataloq' }}
             />
             <div className={styles.related}>
               {related.map((p) => (
@@ -235,7 +241,7 @@ function ProductView({ product }: { product: ProductType }) {
           <span className={styles.stickyName}>{picked ?? product.name}</span>
           <span className={styles.stickyValue}>{formatPrice(product.price)}</span>
         </div>
-        {renderCta(styles.stickyCta, product.status === 'soon' ? 'Узнать' : 'Заказать')}
+        {renderCta(styles.stickyCta, product.status === 'soon' ? 'Soruşun' : 'Sifariş edin')}
       </div>
     </>
   )

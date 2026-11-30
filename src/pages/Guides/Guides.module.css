@@ -18,8 +18,9 @@
 
 .title {
   margin-left: -0.03em;
-  font-size: clamp(4rem, 1.5rem + 12vw, 11rem);
-  line-height: 0.82;
+  /* «BƏLƏDÇİLƏR» длинное — на 360px должно влезать в одну строку */
+  font-size: clamp(3rem, 0.6rem + 12vw, 11rem);
+  line-height: 0.95;
 }
 
 .intro {
@@ -85,7 +86,7 @@
 .featuredTitle {
   margin-top: 10px;
   font-size: var(--fs-3xl);
-  line-height: 0.95;
+  line-height: 1.04;
   transition: color var(--dur) var(--ease);
 }
 

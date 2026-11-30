@@ -2,61 +2,61 @@ import type { FaqItem } from './types'
 
 export const faq: FaqItem[] = [
   {
-    q: 'Как оформить заказ?',
+    q: 'Sifarişi necə vermək olar?',
     a: [
-      'Выбери товар и вкус, нажми «Заказать в WhatsApp» — откроется чат с готовым сообщением. Отправляешь — мы отвечаем и согласуем доставку.',
-      'Если не знаешь, что брать, — просто напиши, поможем подобрать.',
+      'Məhsulu və dadı seçin, «WhatsApp-da sifariş edin» düyməsinə basın — hazır mesajla çat açılacaq. Göndərirsiniz, biz cavab verib çatdırılmanı razılaşdırırıq.',
+      'Nə alacağınızı bilmirsinizsə — sadəcə yazın, seçməyə kömək edək.',
     ],
   },
   {
-    q: 'Как доставка и оплата?',
+    q: 'Çatdırılma və ödəniş necədir?',
     a: [
-      'По Баку доставляем курьером в течение дня или можно забрать самому. Оплата наличными или переводом на карту при получении.',
+      'Bakı daxilində kuryerlə gün ərzində çatdırırıq və ya özünüz götürə bilərsiniz. Ödəniş təhvil zamanı nağd və ya karta köçürmə ilə.',
     ],
   },
   {
-    q: 'Что значит «Под заказ»?',
+    q: '«Sifarişlə» nə deməkdir?',
     a: [
-      'Товара нет на складе, но мы привезём его за 5–7 дней. Заказываешь так же через WhatsApp, предоплата не нужна.',
+      'Məhsul anbarda yoxdur, amma biz onu 5–7 günə gətiririk. Sifariş eyni qaydada WhatsApp-da verilir, ön ödəniş tələb olunmur.',
     ],
   },
   {
-    q: 'Протеин вредит почкам?',
+    q: 'Protein böyrəklərə ziyandırmı?',
     a: [
-      'У здоровых людей — нет. Протеин это тот же белок, что в мясе или твороге, просто в виде порошка. Исследования не находят вреда для почек при норме до 2,2 г белка на кило.',
-      'Если почки уже больные — да, белок нужно ограничивать. Тогда сначала к врачу.',
+      'Sağlam insanlarda — xeyr. Protein ət və ya kəsmikdəki eyni zülaldır, sadəcə toz şəklində. Araşdırmalar kiloqrama 2,2 q-a qədər normada böyrəklərə ziyan tapmır.',
+      'Böyrəklər artıq xəstədirsə — bəli, zülalı məhdudlaşdırmaq lazımdır. Bu halda əvvəlcə həkimə müraciət edin.',
     ],
   },
   {
-    q: 'Можно ли протеин девушкам?',
+    q: 'Qadınlar protein içə bilərmi?',
     a: [
-      'Можно. Белок нужен всем, а гормонов в протеине нет. «Перекачаться» от шейка невозможно — для этого нужны годы тренировок.',
-      'На похудении протеин даже полезнее: держит сытость и сохраняет мышцы.',
+      'Bəli. Zülal hamıya lazımdır, proteində isə hormon yoxdur. Kokteyldən «həddindən artıq əzələli» olmaq mümkün deyil — bunun üçün illərlə məşq lazımdır.',
+      'Arıqlayanda protein hətta daha faydalıdır: toxluğu saxlayır və əzələləri qoruyur.',
     ],
   },
   {
-    q: 'Как отличить оригинал от подделки?',
+    q: 'Orijinalı saxtadan necə ayırmaq olar?',
     a: [
-      'Смотри на защитную плёнку под крышкой, ровную печать без опечаток, срок годности и номер партии на дне. У оригинала порошок растворяется без хлопьев, у подделки часто остаются комки и странный запах.',
-      'Мы закупаем только у официальных дистрибьюторов. Если сомневаешься — покажем документы на партию.',
+      'Qapağın altındakı qoruyucu təbəqəyə, səhvsiz və səliqəli çapa, istifadə müddətinə və dibindəki partiya nömrəsinə baxın. Orijinalda toz lopasız həll olur, saxtada isə çox vaxt topa və qəribə iy qalır.',
+      'Biz yalnız rəsmi distribyutorlardan alırıq. Şübhəniz varsa — partiyanın sənədlərini göstərərik.',
     ],
   },
   {
-    q: 'С какого протеина начать?',
+    q: 'Hansı proteinlə başlamaq lazımdır?',
     a: [
-      'С обычного сывороточного (whey) нейтрального вкуса — шоколада или ванили. Если от молочного тяжело в животе — бери изолят.',
+      'Neytral dadlı adi zərdab proteini (whey) ilə — şokolad və ya vanil. Süd məhsullarından mədəniz ağırlaşırsa — izolyat seçin.',
     ],
   },
   {
-    q: 'Можно пить протеин без тренировок?',
+    q: 'Məşqsiz protein içmək olarmı?',
     a: [
-      'Можно, если не добираешь белок едой. Но это просто удобная еда. Мышцы без нагрузки расти не будут.',
+      'Olar, əgər zülalı yeməklə tamamlaya bilmirsinizsə. Amma bu, sadəcə rahat qidadır. Yüklənmə olmadan əzələ böyüməyəcək.',
     ],
   },
   {
-    q: 'Можно вернуть, если не понравился вкус?',
+    q: 'Dadı xoşa gəlmədisə, qaytarmaq olarmı?',
     a: [
-      'Закрытую банку с целой плёнкой — вернём или обменяем в течение 7 дней. Открытую, к сожалению, нет. Если сомневаешься во вкусе — спроси, честно расскажем.',
+      'Qoruyucu təbəqəsi bütöv olan bağlı bankanı 7 gün ərzində qaytarırıq və ya dəyişirik. Açılmışı, təəssüf ki, yox. Dada şübhəniz varsa — soruşun, açıq deyərik.',
     ],
   },
 ]

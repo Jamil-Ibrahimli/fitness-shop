@@ -160,25 +160,30 @@
   color: var(--c-gray-600);
 }
 
-@media (max-width: 699px) {
-  .result {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-  }
-
-  .grid {
-    margin-top: 16px;
-  }
-}
-
-/* телефон — одна колонка, крупно */
+/* Каталог: компактная сетка — 2 колонки на телефоне, 3 на планшете, 4 на компьютере */
 .grid {
   display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 32px 12px;
+}
+
+.grid h3 {
+  font-size: 1.0625rem;
+}
+
+/* Главная (только телефон): одна колонка, крупные карточки, без строки «Показано» */
+.simple .result {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+}
+
+.simple .grid {
   grid-template-columns: minmax(0, 1fr);
   gap: 40px;
+  margin-top: 16px;
 }
 
 @media (min-width: 700px) {

@@ -10,8 +10,8 @@ const statusOrder: ProductStatus[] = ['in-stock', 'preorder', 'soon']
 
 export function Catalog() {
   usePageMeta(
-    'Каталог',
-    'Протеин, гейнер, креатин, BCAA, омега и аксессуары для зала. Цены в манатах, заказ в WhatsApp.',
+    'Kataloq',
+    'Protein, geyner, kreatin, BCAA, omeqa və zal aksesuarları. Qiymətlər manatla, sifariş WhatsApp-da.',
   )
 
   return (
@@ -19,16 +19,16 @@ export function Catalog() {
       <section className={styles.head}>
         <div className="container">
           <p className={`caps ${styles.kicker}`}>
-            <span className={styles.accent}>Каталог</span> · {products.length} позиций
+            <span className={styles.accent}>Kataloq</span> · {products.length} məhsul
           </p>
           <div className={styles.headGrid}>
-            <h1 className={styles.title}>Каталог</h1>
+            <h1 className={styles.title}>Kataloq</h1>
             <p className={styles.intro}>
-              Всё оригинал, от официальных дистрибьюторов. Не знаешь, что выбрать, —{' '}
+              Hamısı orijinal, rəsmi distribyutorlardan. Nə seçəcəyinizi bilmirsinizsə —{' '}
               <a href={waLink(generalMessage)} target="_blank" rel="noopener noreferrer">
-                напиши
+                yazın
               </a>
-              , поможем подобрать под цель и бюджет.
+              , məqsəd və büdcəyə görə seçməyə kömək edək.
             </p>
           </div>
         </div>

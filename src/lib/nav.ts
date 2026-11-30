@@ -1,6 +1,6 @@
 export const navItems = [
-  { to: '/catalog', label: 'Каталог' },
-  { to: '/guides', label: 'Гайды' },
-  { to: '/calculator', label: 'Калькулятор' },
-  { to: '/faq', label: 'Вопросы' },
+  { to: '/catalog', label: 'Kataloq' },
+  { to: '/guides', label: 'Bələdçilər' },
+  { to: '/calculator', label: 'Kalkulyator' },
+  { to: '/faq', label: 'Suallar' },
 ]

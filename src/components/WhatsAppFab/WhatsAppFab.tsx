@@ -41,7 +41,7 @@ export function WhatsAppFab() {
       href={waLink(generalMessage)}
       target="_blank"
       rel="noopener noreferrer"
-      aria-label="Написать в WhatsApp"
+      aria-label="WhatsApp-da yazın"
       aria-hidden={hidden}
       tabIndex={hidden ? -1 : undefined}
     >

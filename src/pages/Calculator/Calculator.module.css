@@ -19,7 +19,7 @@
 .title {
   margin-left: -0.03em;
   font-size: clamp(3.25rem, 1.2rem + 9vw, 9rem);
-  line-height: 0.9;
+  line-height: 1.04;
   max-width: 9ch;
 }
 
@@ -466,7 +466,7 @@
 
 .tipTitle {
   font-size: var(--fs-2xl);
-  line-height: 0.95;
+  line-height: 1.04;
 }
 
 .tipBody {

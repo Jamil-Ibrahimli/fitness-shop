@@ -8,12 +8,12 @@ import { guides } from '../../data/guides'
 import { products } from '../../data/products'
 import { store } from '../../data/store'
 import { calculate } from '../../lib/calories'
-import { formatNumber, plural } from '../../lib/format'
+import { formatNumber } from '../../lib/format'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { generalMessage, waLink } from '../../lib/whatsapp'
 import styles from './Home.module.css'
 
-const facts = ['Только оригинал', 'Доставка по Баку за день', 'Подберём под цель', 'Заказ в WhatsApp']
+const facts = ['Yalnız orijinal', 'Bakıda gün ərzində çatdırılma', 'Məqsədinizə görə seçirik', 'Sifariş WhatsApp-da']
 
 // Пример для блока калькулятора — считается той же формулой, что и на странице.
 const example = calculate({ sex: 'male', age: 30, height: 180, weight: 80, activity: 'moderate', goal: 'maintain' })
@@ -25,30 +25,33 @@ export function Home() {
   const marked = products.filter((p) => p.isHit)
   const hits = (marked.length > 0 ? marked : products.filter((p) => p.status === 'in-stock')).slice(0, 5)
 
-  // Цифра на первом экране: белок первого хита, у которого он заполнен.
-  // Если ни у одного хита нет данных — показываем, сколько товаров в наличии (считается само).
-  const spotlight = hits.find((p) => p.perServing?.protein !== undefined)
-  const inStock = products.filter((p) => p.status === 'in-stock').length
-  const preorder = products.filter((p) => p.status === 'preorder').length
-
   return (
     <>
       {/* ===== ТЕЛЕФОН: сразу товары ===== */}
       <div className={styles.mobile}>
-        <section className={`container ${styles.mIntro}`} aria-labelledby="m-title">
-          <h1 id="m-title" className={styles.mTitle}>
-            Спортпит в {store.city}
-            <span className={styles.dot}>.</span>
-          </h1>
-          <p className={styles.mText}>Только оригинал. Заказ в WhatsApp.</p>
+        {/* баннер: картинка зала + текст поверх */}
+        <section className={styles.mBanner} aria-labelledby="m-title">
+          <img className={styles.bannerImg} src="/images/banner/hero-mobile.webp" alt="" width="800" height="729" />
+          <div className={`container ${styles.mIntro}`}>
+            <h1 id="m-title" className={styles.mTitle}>
+              İdman qidası
+              <span className={styles.dot}>.</span>
+            </h1>
+            <p className={styles.mText}>Yalnız orijinal. Sifariş WhatsApp-da.</p>
+            {/* та же кнопка, что на компьютере в первом экране */}
+            <Button to="/catalog" size="l" className={styles.mCatalog}>
+              Kataloq
+              <ArrowIcon />
+            </Button>
+          </div>
         </section>
 
         <ProductBrowser simple />
 
-        <nav className={`container ${styles.mLinks}`} aria-label="Полезное">
-          <Link to="/guides">Гайды</Link>
-          <Link to="/calculator">Калькулятор</Link>
-          <Link to="/faq">Вопросы</Link>
+        <nav className={`container ${styles.mLinks}`} aria-label="Faydalı">
+          <Link to="/guides">Bələdçilər</Link>
+          <Link to="/calculator">Kalkulyator</Link>
+          <Link to="/faq">Suallar</Link>
         </nav>
       </div>
 
@@ -56,68 +59,44 @@ export function Home() {
       <div className={styles.desktop}>
         {/* ---------- Первый экран ---------- */}
         <section className={styles.hero} aria-labelledby="hero-title">
-          <div className="container">
-            <div className={styles.heroTop}>
-              <span className="caps">Спортивное питание · {store.city}</span>
-              <span className={`caps ${styles.heroCount}`}>{products.length} позиций в каталоге</span>
-            </div>
-
-            <h1 id="hero-title" className={styles.heroTitle}>
-              <span>Питание</span>
-              <span className={styles.heroIndent}>под твою</span>
-              <span>
-                задачу<span className={styles.dot}>.</span>
-              </span>
-            </h1>
-
-            <div className={styles.heroBottom}>
-              <div className={styles.heroText}>
-                <p className={styles.lead}>
-                  Протеин, гейнер, креатин и всё для зала. Только оригинал — и честно скажем, если тебе что-то не
-                  нужно.
-                </p>
-                <div className={styles.heroActions}>
-                  <Button to="/catalog" size="l">
-                    Каталог
-                    <ArrowIcon />
-                  </Button>
-                  <a className={styles.textLink} href={waLink(generalMessage)} target="_blank" rel="noopener noreferrer">
-                    <WhatsAppIcon size={18} />
-                    Подобрать в WhatsApp
-                  </a>
-                </div>
+          <div className={styles.banner}>
+            <img className={styles.bannerImg} src="/images/banner/hero-wide.webp" alt="" width="1600" height="900" />
+            <div className="container">
+              <div className={styles.heroTop}>
+                <span className="caps">İdman qidası · {store.city}</span>
+                <span className={`caps ${styles.heroCount}`}>Kataloqda {products.length} məhsul</span>
               </div>
 
-              {spotlight?.perServing?.protein !== undefined ? (
-                <Link to={`/catalog/${spotlight.slug}`} className={styles.spec}>
-                  <span className={styles.specLabel}>Хит{spotlight.brand && ` · ${spotlight.brand}`}</span>
-                  <span className={styles.specBig}>
-                    {formatNumber(spotlight.perServing.protein)}
-                    <small>г</small>
-                  </span>
-                  <span className={styles.specText}>белка в одной порции</span>
-                  <span className={styles.specRow}>
-                    <span>{spotlight.name}</span>
-                    {spotlight.servings && <span>{spotlight.servings} порций</span>}
-                  </span>
-                </Link>
-              ) : (
-                inStock > 0 && (
-                  <Link to="/catalog?stock=1" className={styles.spec}>
-                    <span className={styles.specLabel}>Прямо сейчас</span>
-                    <span className={styles.specBig}>{inStock}</span>
-                    <span className={styles.specText}>{plural(inStock, ['товар', 'товара', 'товаров'])} в наличии</span>
-                    <span className={styles.specRow}>
-                      <span>{preorder > 0 ? `Ещё ${preorder} — под заказ` : 'Доставка по Баку'}</span>
-                      <span>Смотреть →</span>
-                    </span>
-                  </Link>
-                )
-              )}
+              <h1 id="hero-title" className={styles.heroTitle}>
+                <span>Orijinal</span>
+                <span className={styles.heroIndent}>idman</span>
+                <span>
+                  qidası<span className={styles.dot}>.</span>
+                </span>
+              </h1>
+
+              <div className={styles.heroBottom}>
+                <div className={styles.heroText}>
+                  <p className={styles.lead}>
+                    Protein, geyner, kreatin və zal üçün hər şey. Yalnız orijinal — sizə nəyin lazım olmadığını da
+                    açıq deyərik.
+                  </p>
+                  <div className={styles.heroActions}>
+                    <Button to="/catalog" size="l">
+                      Kataloq
+                      <ArrowIcon />
+                    </Button>
+                    <a className={styles.textLink} href={waLink(generalMessage)} target="_blank" rel="noopener noreferrer">
+                      <WhatsAppIcon size={18} />
+                      WhatsApp-da məsləhət alın
+                    </a>
+                  </div>
+                </div>
+              </div>
             </div>
           </div>
 
-          <ul className={styles.facts} aria-label="Коротко о магазине">
+          <ul className={styles.facts} aria-label="Mağaza haqqında qısaca">
             {facts.map((f, i) => (
               <li key={f}>
                 <span className={styles.factNum}>{String(i + 1).padStart(2, '0')}</span>
@@ -133,9 +112,9 @@ export function Home() {
             <SectionHead
               id="hits-title"
               num="01"
-              label="Хиты"
-              title="Что берут чаще всего"
-              link={{ to: '/catalog', text: 'Весь каталог' }}
+              label="Hitlər"
+              title="Ən çox alınanlar"
+              link={{ to: '/catalog', text: 'Bütün kataloq' }}
             />
             <div className={styles.hits}>
               {hits.map((p, i) => (
@@ -149,27 +128,27 @@ export function Home() {
         <section className={`${styles.calc} dark-grain`} aria-labelledby="calc-title">
           <div className={`container ${styles.calcGrid}`}>
             <div className={styles.calcHead}>
-              <SectionHead id="calc-title" num="02" label="Калькулятор" title="Сколько тебе есть?" tone="dark" />
+              <SectionHead id="calc-title" num="02" label="Kalkulyator" title="Nə qədər yeməlisiniz?" tone="dark" />
               <p className={styles.calcText}>
-                Пол, возраст, рост, вес и сколько двигаешься. Через минуту знаешь свою норму калорий и белка — и
-                понимаешь, нужен ли тебе протеин вообще.
+                Cins, yaş, boy, çəki və fəallıq. Bir dəqiqəyə gündəlik kalori və zülal normanızı biləcək, proteinin
+                sizə ümumiyyətlə lazım olub-olmadığını anlayacaqsınız.
               </p>
               <Button to="/calculator" variant="light" size="l">
-                Посчитать свою норму
+                Normanı hesablayın
                 <ArrowIcon />
               </Button>
             </div>
 
             <div className={styles.calcFigure} aria-hidden="true">
-              <span className={styles.calcCaps}>Например: мужчина, 30 лет, 80 кг, 3–5 тренировок</span>
+              <span className={styles.calcCaps}>Məsələn: kişi, 30 yaş, 80 kq, həftədə 3–5 məşq</span>
               <span className={styles.calcBig}>{formatNumber(example.target)}</span>
-              <span className={styles.calcUnit}>ккал в день</span>
+              <span className={styles.calcUnit}>kkal / gün</span>
               <span className={styles.calcRule} />
               <span className={styles.calcProtein}>
                 <b>
                   {example.proteinMin}–{example.proteinMax}
                 </b>{' '}
-                г белка
+                q zülal
               </span>
             </div>
           </div>
@@ -182,11 +161,11 @@ export function Home() {
               <SectionHead
                 id="guides-title"
                 num="03"
-                label="Гайды"
-                title="Коротко и без воды"
-                link={{ to: '/guides', text: 'Все гайды' }}
+                label="Bələdçilər"
+                title="Qısa və konkret"
+                link={{ to: '/guides', text: 'Bütün bələdçilər' }}
               />
-              <p className={styles.guidesNote}>Пять тем, про которые нас спрашивают каждую неделю. По 2–3 минуты на каждую.</p>
+              <p className={styles.guidesNote}>Hər həftə soruşulan beş mövzu. Hər biri 2–3 dəqiqəlik oxudur.</p>
             </div>
             <ol className={styles.guideList}>
               {guides.map((g, i) => (
@@ -194,7 +173,7 @@ export function Home() {
                   <Link to={`/guides/${g.slug}`} className={styles.guideRow}>
                     <span className={styles.guideNum}>{String(i + 1).padStart(2, '0')}</span>
                     <span className={styles.guideTitle}>{g.title}</span>
-                    <span className={styles.guideMeta}>{g.readMinutes} мин</span>
+                    <span className={styles.guideMeta}>{g.readMinutes} dəq</span>
                     <ArrowIcon className={styles.guideArrow} />
                   </Link>
                 </li>
@@ -208,23 +187,23 @@ export function Home() {
           <div className={`container ${styles.helpGrid}`}>
             <div className={styles.helpRail}>
               <span>04</span>
-              <span>Подбор</span>
+              <span>Seçim</span>
             </div>
             <h2 id="help-title" className={styles.helpTitle}>
-              Не знаешь, что взять?
+              Nə alacağınızı bilmirsiniz?
             </h2>
             <div className={styles.helpBody}>
               <p>
-                Напиши цель, вес и примерный бюджет — подберём протеин, креатин или гейнер и честно скажем, если
-                что-то тебе не нужно. {store.hours}.
+                Məqsədinizi, çəkinizi və təxmini büdcənizi yazın — protein, kreatin və ya geyner seçək, lazım
+                olmayanı da açıq deyək. {store.hours}.
               </p>
               <div className={styles.helpActions}>
                 <Button href={waLink(generalMessage)} variant="dark" size="l" className={styles.helpBtn}>
                   <WhatsAppIcon size={20} />
-                  Написать в WhatsApp
+                  WhatsApp-da yazın
                 </Button>
                 <Link to="/faq" className={styles.helpLink}>
-                  Частые вопросы
+                  Tez-tez verilən suallar
                   <ArrowIcon size={16} />
                 </Link>
               </div>

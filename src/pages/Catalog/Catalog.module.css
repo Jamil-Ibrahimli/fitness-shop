@@ -19,7 +19,7 @@
 .title {
   margin-left: -0.03em;
   font-size: clamp(4rem, 1.5rem + 12vw, 11rem);
-  line-height: 0.82;
+  line-height: 0.95;
 }
 
 .intro {
@@ -34,39 +34,6 @@
 
 .intro a:hover {
   color: var(--c-accent);
-}
-
-/* телефон: сверху сразу кнопки категорий, без заголовка и текста */
-@media (max-width: 699px) {
-  .head {
-    padding: 0;
-  }
-
-  .kicker {
-    display: none;
-  }
-
-  /* фильтры сразу под шапкой — без двойной линии */
-  .head + div {
-    border-top: 0;
-  }
-
-  .headGrid {
-    margin: 0;
-  }
-
-  .title {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip: rect(0 0 0 0);
-    white-space: nowrap;
-  }
-
-  .intro {
-    display: none;
-  }
 }
 
 @media (min-width: 900px) {

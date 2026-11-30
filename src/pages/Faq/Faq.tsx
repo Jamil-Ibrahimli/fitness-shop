@@ -9,27 +9,27 @@ import styles from './Faq.module.css'
 
 export function Faq() {
   usePageMeta(
-    'Частые вопросы',
-    'Вредит ли протеин почкам, можно ли девушкам, как отличить оригинал от подделки, как оформить заказ и доставку.',
+    'Tez-tez verilən suallar',
+    'Protein böyrəklərə ziyandırmı, qadınlar içə bilərmi, orijinalı saxtadan necə ayırmalı, sifariş və çatdırılma necədir.',
   )
 
   return (
     <>
       <section className={`container ${styles.head}`}>
         <p className={`caps ${styles.kicker}`}>
-          <span className={styles.accent}>Вопросы</span> · {faq.length} ответов
+          <span className={styles.accent}>Suallar</span> · {faq.length} cavab
         </p>
-        <h1 className={styles.title}>Вопросы</h1>
+        <h1 className={styles.title}>Suallar</h1>
       </section>
 
       <div className={`container ${styles.layout}`}>
         <aside className={styles.side}>
           <p className={styles.sideText}>
-            Про заказ, доставку и сам спортпит — коротко и без страшилок. Не нашёл свой вопрос — напиши, ответим.
+            Sifariş, çatdırılma və idman qidası haqqında — qısa və qorxutmadan. Sualınızı tapmadınızsa — yazın, cavab verək.
           </p>
           <Button href={waLink(generalMessage)} variant="dark">
             <WhatsAppIcon size={18} />
-            Спросить в WhatsApp
+            WhatsApp-da soruşun
           </Button>
           <p className={styles.hours}>{store.hours}</p>
         </aside>
