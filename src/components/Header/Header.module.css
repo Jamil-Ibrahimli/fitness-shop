@@ -3,7 +3,7 @@
   top: 0;
   z-index: 50;
   background: var(--c-bg);
-  border-bottom: 1px solid rgb(0 0 0 / 0.06);
+  border-bottom: 1px solid var(--c-ink);
 }
 
 .bar {
@@ -16,7 +16,7 @@
 .logo {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 2px;
   min-height: var(--tap);
   text-decoration: none;
 }
@@ -24,7 +24,7 @@
 /* значок-логотип (банка) — высота 40px, на десктопе 46px */
 .logoMark {
   width: auto;
-  height: 40px;
+  height: 50px;
   flex-shrink: 0;
 }
 
@@ -41,7 +41,7 @@
 /* «ABC» — крупно и чёрным */
 .logoMain {
   font-size: 1.875rem;
-  color: var(--c-accent);
+  color: var(--c-ink);
 }
 
 /* «FORM» — серым и мельче */
@@ -50,7 +50,7 @@
   font-size: 1.7rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  color: var(--c-gray-600);
+  color: var(--c-accent);
   text-transform: lowercase;
   letter-spacing: 0.02em;
   opacity: 0.85;
