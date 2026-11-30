@@ -149,8 +149,13 @@
 
 /* крупная карточка на телефоне */
 @media (max-width: 699px) {
+  /* 4:3 — чтобы кнопка «Заказать» первого товара была видна без прокрутки */
   .large .media > div {
-    aspect-ratio: 1 / 1;
+    aspect-ratio: 4 / 3;
+  }
+
+  .large .media img {
+    padding: 8% 6% 3%;
   }
 
   .large .name {

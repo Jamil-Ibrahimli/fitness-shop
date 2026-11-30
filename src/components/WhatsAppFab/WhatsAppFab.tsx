@@ -45,7 +45,7 @@ export function WhatsAppFab() {
       aria-hidden={hidden}
       tabIndex={hidden ? -1 : undefined}
     >
-      <WhatsAppIcon size={26} />
+      <WhatsAppIcon size={30} />
     </a>
   )
 }

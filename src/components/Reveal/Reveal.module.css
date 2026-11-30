@@ -1,0 +1,29 @@
+.reveal {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  opacity: 0;
+  transform: translateY(36px);
+  transition:
+    opacity 600ms cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 700ms cubic-bezier(0.2, 0.7, 0.2, 1);
+  will-change: opacity, transform;
+}
+
+.reveal > * {
+  flex: 1;
+}
+
+.shown {
+  opacity: 1;
+  transform: none;
+}
+
+/* «Уменьшить движение» в настройках телефона — без анимации */
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}

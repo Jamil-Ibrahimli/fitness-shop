@@ -1,16 +1,22 @@
+/* Круглая зелёная кнопка WhatsApp — узнаваемый цвет мессенджера */
 .fab {
+  --wa-green: #25d366;
+  --wa-green-dark: #1ebe5b;
+
   position: fixed;
-  right: 14px;
-  bottom: calc(14px + env(safe-area-inset-bottom, 0px));
+  right: 16px;
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
   z-index: 40;
   display: grid;
   place-items: center;
-  width: 54px;
-  height: 54px;
-  border-radius: var(--r-m);
-  background: var(--c-ink);
-  color: var(--c-on-dark);
-  box-shadow: 0 0 0 2px var(--c-bg);
+  width: 58px;
+  height: 58px;
+  border-radius: 50%;
+  background: var(--wa-green);
+  color: #fff;
+  box-shadow:
+    0 6px 16px rgb(0 0 0 / 0.18),
+    0 2px 4px rgb(0 0 0 / 0.12);
   transition:
     transform 220ms var(--ease),
     opacity 220ms var(--ease),
@@ -19,26 +25,21 @@
 
 .fab:hover,
 .fab:active {
-  background: var(--c-accent);
+  background: var(--wa-green-dark);
 }
 
-.fab::after {
-  content: '';
-  position: absolute;
-  top: 8px;
-  right: 8px;
-  width: 7px;
-  height: 7px;
-  background: var(--c-accent);
+.fab:active {
+  transform: scale(0.94);
 }
 
-.fab:hover::after {
-  background: var(--c-on-dark);
+.fab:focus-visible {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 3px;
 }
 
 .hidden {
   opacity: 0;
-  transform: translateY(16px);
+  transform: translateY(16px) scale(0.9);
   pointer-events: none;
 }
 
