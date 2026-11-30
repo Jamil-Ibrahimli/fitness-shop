@@ -126,20 +126,70 @@
 
 .flavors {
   min-width: 0;
-  margin: 20px 0 0;
+  margin: 8px 0 0;
   padding: 0;
   border: 0;
 }
 
-.flavorsLegend {
-  margin-bottom: 10px;
+/* Шаги «01 Dadı seçin» / «02 Sifariş edin» — крупно и белым, чтобы выбор не пропустили */
+.step {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin: 0 0 12px;
   padding: 0;
   font-family: var(--ff-display);
-  font-size: var(--fs-xs);
-  font-weight: 500;
-  letter-spacing: var(--ls-caps);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1.1;
   text-transform: uppercase;
-  color: var(--c-gray-400);
+  color: var(--c-on-dark);
+}
+
+p.step {
+  margin-top: 22px;
+}
+
+.stepNum {
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  color: var(--c-accent);
+}
+
+/* цветной кружок вкуса */
+.swatch {
+  flex-shrink: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1px rgb(255 255 255 / 0.25);
+}
+
+/* Один раз при появлении: волна подсветки по кнопкам вкусов */
+@keyframes chipWave {
+  0%,
+  100% {
+    border-color: var(--c-line-dark);
+    box-shadow: none;
+    transform: none;
+  }
+  40% {
+    border-color: var(--c-accent);
+    box-shadow: 0 0 0 3px rgb(230 51 18 / 0.28);
+    transform: translateY(-2px);
+  }
+}
+
+.wave .chip input:not(:checked) + span {
+  animation: chipWave 900ms var(--ease) both;
+  animation-delay: calc(var(--i, 0) * 130ms + 250ms);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .wave .chip input:not(:checked) + span {
+    animation: none;
+  }
 }
 
 .chips {
@@ -163,8 +213,9 @@
 .chip span {
   display: inline-flex;
   align-items: center;
+  gap: 8px;
   min-height: var(--tap);
-  padding: 0 14px;
+  padding: 0 14px 0 12px;
   border: 1px solid var(--c-line-dark);
   border-radius: 8px;
   font-size: var(--fs-s);
@@ -180,6 +231,11 @@
   background: var(--c-on-dark);
   border-color: var(--c-on-dark);
   color: var(--c-ink);
+}
+
+/* на белой (выбранной) кнопке кружку нужна тёмная обводка */
+.chip input:checked + span .swatch {
+  box-shadow: inset 0 0 0 1px rgb(0 0 0 / 0.18);
 }
 
 .chip input:focus-visible + span {
@@ -209,9 +265,27 @@
 .info .cta {
   min-height: 68px;
   gap: 12px;
-  padding: 0 16px;
+  padding: 10px 16px;
   font-size: clamp(1.125rem, 0.75rem + 1.9vw, 1.5rem);
   letter-spacing: 0.04em;
+  line-height: 1.15;
+}
+
+.ctaText {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+}
+
+/* выбранный вкус под надписью — помельче и спокойнее */
+.ctaSub {
+  font-family: var(--ff-body);
+  font-size: 0.875rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  text-transform: none;
+  opacity: 0.7;
 }
 
 /* тёмная плашка на тёмном фоне — с контуром */

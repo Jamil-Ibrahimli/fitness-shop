@@ -1,6 +1,7 @@
-import { useId, useState } from 'react'
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react'
 import { Link } from 'react-router-dom'
 import type { Product } from '../../data/types'
+import { accusative, flavorColor } from '../../lib/flavor'
 import { formatPrice } from '../../lib/format'
 import { capsLang } from '../../lib/product'
 import { orderLink, quickOrderLink } from '../../lib/whatsapp'
@@ -62,6 +63,30 @@ export function Featured({ product, num }: Props) {
   const trust = trustFor(product)
   const href = picked ? orderLink(product, picked) : quickOrderLink(product)
   const label = product.variants?.label ?? ''
+  const Label = label.charAt(0).toLocaleUpperCase('az') + label.slice(1)
+  const hasChoice = values.length > 1
+  const soon = product.status === 'soon'
+
+  // Один раз, когда выбор вкуса впервые показался на экране, — кнопки вкусов мягко подсвечиваются волной
+  const flavorsRef = useRef<HTMLFieldSetElement>(null)
+  const [wave, setWave] = useState(false)
+  useEffect(() => {
+    const el = flavorsRef.current
+    if (!el || !('IntersectionObserver' in window)) return
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        if (entry.isIntersecting) {
+          setWave(true)
+          io.disconnect()
+        }
+      },
+      { threshold: 0.6 },
+    )
+    io.observe(el)
+    return () => io.disconnect()
+  }, [])
+
+  const ctaText = soon ? 'Nə vaxt olacaq?' : 'WhatsApp-da sifariş edin'
 
   return (
     <section className={`${styles.feat} dark-grain`} aria-labelledby={`${uid}-name`}>
@@ -87,38 +112,51 @@ export function Featured({ product, num }: Props) {
 
           <StatRow stats={trust} />
 
-          {values.length > 1 && (
-            <fieldset className={styles.flavors}>
-              <legend className={styles.flavorsLegend}>
-                {label.charAt(0).toLocaleUpperCase('az') + label.slice(1)} seçin
+          <div className={styles.priceRow}>
+            <span className={styles.price}>{formatPrice(product.price)}</span>
+            <StatusBadge status={product.status} className={styles.badge} />
+          </div>
+
+          {/* Шаг 01 — выбор вкуса (только если вкусов несколько) */}
+          {hasChoice && (
+            <fieldset ref={flavorsRef} className={[styles.flavors, wave && styles.wave].filter(Boolean).join(' ')}>
+              <legend className={styles.step}>
+                <span className={styles.stepNum}>01</span> {accusative(Label)} seçin
               </legend>
               <div className={styles.chips}>
-                {values.map((v) => (
-                  <label key={v} className={styles.chip}>
-                    <input
-                      type="radio"
-                      name={`${uid}-flavor`}
-                      checked={picked === v}
-                      onChange={() => setPicked(v)}
-                    />
-                    <span>{v}</span>
+                {values.map((v, i) => (
+                  <label key={v} className={styles.chip} style={{ '--i': i } as CSSProperties}>
+                    <input type="radio" name={`${uid}-flavor`} checked={picked === v} onChange={() => setPicked(v)} />
+                    <span>
+                      <i className={styles.swatch} style={{ background: flavorColor(v) }} aria-hidden="true" />
+                      {v}
+                    </span>
                   </label>
                 ))}
               </div>
             </fieldset>
           )}
 
-          <div className={styles.priceRow}>
-            <span className={styles.price}>{formatPrice(product.price)}</span>
-            <StatusBadge status={product.status} className={styles.badge} />
-          </div>
-
+          {/* Шаг 02 — заказ */}
+          {hasChoice && (
+            <p className={styles.step}>
+              <span className={styles.stepNum}>02</span> Sifariş edin
+            </p>
+          )}
           <Button href={href} size="l" variant="light" block className={styles.cta}>
             <WhatsAppIcon size={26} />
-            {product.status === 'soon' ? 'Nə vaxt olacaq?' : 'WhatsApp-da sifariş edin'}
+            <span className={styles.ctaText}>
+              {ctaText}
+              {/* выбранный вкус — второй строкой под надписью */}
+              {picked && <small className={styles.ctaSub}>{picked}</small>}
+            </span>
           </Button>
           <p className={styles.hint}>
-            {picked ? `Seçildi: ${picked}` : values.length > 1 ? `${label.charAt(0).toLocaleUpperCase('az') + label.slice(1)} seçməsəniz, çatda soruşarıq.` : 'Ön ödəniş yoxdur.'}
+            {picked
+              ? `Seçildi: ${picked}. Mesajda ${label} artıq yazılıb.`
+              : hasChoice
+                ? `${Label} seçməsəniz, çatda soruşarıq.`
+                : 'Ön ödəniş yoxdur.'}
           </p>
 
           <Link to={`/catalog/${product.slug}`} className={styles.more}>
