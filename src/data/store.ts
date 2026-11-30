@@ -2,6 +2,7 @@ import type { StoreInfo } from './types'
 
 export const store: StoreInfo = {
   name: 'ABCFORM',
+  logoParts: ['ABC', 'FORM'],
   city: 'Bakı',
   tagline: 'Məqsədə uyğun idman qidası',
   description:

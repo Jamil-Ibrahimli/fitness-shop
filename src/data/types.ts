@@ -117,6 +117,8 @@ export interface Social {
 export interface StoreInfo {
   /** Название магазина. */
   name: string
+  /** Логотип в шапке из двух частей: первая крупная и чёрная, вторая серая и мельче. */
+  logoParts?: [string, string]
   city: string
   tagline: string
   description: string

@@ -29,11 +29,29 @@
 }
 
 .logoWord {
+  display: inline-flex;
+  align-items: baseline; /* обе части стоят на одной линии */
   font-family: var(--ff-display);
   font-size: 1.75rem;
   font-weight: 700;
   line-height: 1;
   letter-spacing: 0.02em;
+}
+
+/* «ABC» — крупно и чёрным */
+.logoMain {
+  font-size: 1.875rem;
+  color: var(--c-ink);
+}
+
+/* «FORM» — серым и мельче */
+.logoRest {
+  margin-left: 2px;
+  font-size: 1.7rem;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  color: var(--c-gray-600);
+  text-transform: lowercase;
 }
 
 @media (min-width: 768px) {
