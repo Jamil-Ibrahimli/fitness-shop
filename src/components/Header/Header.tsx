@@ -29,18 +29,20 @@ export function Header() {
       <div className={`container ${styles.bar}`}>
         <Link to="/" className={styles.logo} onClick={close} aria-label={`${store.name} — ana səhifə`}>
           <img className={styles.logoMark} src="/images/logo-header.webp" alt="" width="122" height="132" />
-          <span className={styles.logoWord}>
-            {store.logoParts ? (
-              <>
-                <span className={styles.logoMain}>{store.logoParts[0]}</span>
-                <span className={styles.logoRest}>{store.logoParts[1]}</span>
-              </>
-            ) : (
-              store.name
-            )}
-          </span>
-          <span className={styles.logoSub} aria-hidden="true">
-            idman qidası · {store.city.toLocaleLowerCase('az')}
+          <span className={styles.logoText}>
+            <span className={styles.logoWord}>
+              {store.logoParts ? (
+                <>
+                  <span className={styles.logoMain}>{store.logoParts[0]}</span>
+                  <span className={styles.logoRest}>{store.logoParts[1]}</span>
+                </>
+              ) : (
+                store.name
+              )}
+            </span>
+            <span className={styles.logoSub} aria-hidden="true">
+              idman qidası · {store.city.toLocaleLowerCase('az')}
+            </span>
           </span>
         </Link>
 

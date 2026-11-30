@@ -28,6 +28,12 @@
   flex-shrink: 0;
 }
 
+/* слово и подпись стоят на одной линии по низу букв */
+.logoText {
+  display: flex;
+  align-items: baseline;
+}
+
 .logoWord {
   display: inline-flex;
   align-items: baseline; /* обе части стоят на одной линии */
