@@ -511,6 +511,7 @@
   font-weight: 700;
   line-height: 0.82;
   letter-spacing: -0.02em;
+  font-variant-numeric: tabular-nums; /* цифры одной ширины — число не «дрожит» при счёте */
   white-space: nowrap;
 }
 

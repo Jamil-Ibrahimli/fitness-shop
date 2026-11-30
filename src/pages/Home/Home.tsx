@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components/Button/Button'
+import { CountUp } from '../../components/CountUp/CountUp'
 import { Featured } from '../../components/Featured/Featured'
 import { ArrowIcon, WhatsAppIcon } from '../../components/Icons/Icons'
 import { ProductBrowser } from '../../components/ProductBrowser/ProductBrowser'
@@ -12,7 +13,6 @@ import { categories, products } from '../../data/products'
 import { store } from '../../data/store'
 import type { CategoryId } from '../../data/types'
 import { calculate } from '../../lib/calories'
-import { formatNumber } from '../../lib/format'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { generalMessage, waLink } from '../../lib/whatsapp'
 import styles from './Home.module.css'
@@ -235,12 +235,12 @@ export function Home() {
   
               <div className={styles.calcFigure} aria-hidden="true">
                 <span className={styles.calcCaps}>Məsələn: kişi, 30 yaş, 80 kq, həftədə 3–5 məşq</span>
-                <span className={styles.calcBig}>{formatNumber(example.target)}</span>
+                <CountUp value={example.target} className={styles.calcBig} />
                 <span className={styles.calcUnit}>kkal / gün</span>
                 <span className={styles.calcRule} />
                 <span className={styles.calcProtein}>
                   <b>
-                    {example.proteinMin}–{example.proteinMax}
+                    <CountUp value={example.proteinMin} />–<CountUp value={example.proteinMax} />
                   </b>{' '}
                   q zülal
                 </span>
