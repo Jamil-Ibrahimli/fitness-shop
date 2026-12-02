@@ -1,5 +1,6 @@
 import { store } from '../data/store'
 import type { Product } from '../data/types'
+import { formatPrice } from './format'
 
 export function waLink(text: string): string {
   return `https://wa.me/${store.whatsapp}?text=${encodeURIComponent(text)}`
@@ -46,3 +47,19 @@ export function quickOrderLink(product: Product): string {
 }
 
 export const generalMessage = 'Salam! İdman qidası seçmək istəyirəm.'
+
+/** Одно сообщение на всю корзину: список с количеством и сумма. */
+export function cartMessage(lines: { product: Product; variant?: string; qty: number }[]): string {
+  const rows = lines.map((l, i) => {
+    const variantPart =
+      l.variant && l.product.variants ? `, ${l.product.variants.label}: ${l.variant.toLocaleLowerCase('az')}` : ''
+    const preorder = l.product.status === 'preorder' ? ' (sifarişlə)' : ''
+    return `${i + 1}. ${productTitle(l.product)}${variantPart}${preorder} — ${l.qty} əd.`
+  })
+  const total = lines.reduce((sum, l) => sum + l.qty * l.product.price, 0)
+  return ['Salam! Sifariş etmək istəyirəm:', ...rows, `Cəmi: ${formatPrice(total)}`].join('\n')
+}
+
+export function cartLink(lines: Parameters<typeof cartMessage>[0]): string {
+  return waLink(cartMessage(lines))
+}

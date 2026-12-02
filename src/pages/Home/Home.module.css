@@ -354,6 +354,18 @@
   color: var(--c-accent);
 }
 
+/* номер для тех, у кого нет WhatsApp на компьютере */
+.heroPhone {
+  font-size: var(--fs-s);
+  color: var(--c-gray-400);
+}
+
+.heroPhone b {
+  font-weight: 600;
+  color: var(--c-on-dark);
+  white-space: nowrap;
+}
+
 @media (min-width: 900px) {
   .heroBottom {
     grid-template-columns: repeat(12, 1fr);
@@ -716,6 +728,16 @@
 .helpActions .helpBtn:hover {
   background: var(--c-bg);
   color: var(--c-ink);
+}
+
+.helpPhone {
+  margin-top: 16px;
+  font-size: var(--fs-m) !important;
+}
+
+.helpPhone b {
+  font-weight: 700;
+  white-space: nowrap;
 }
 
 .helpLink {

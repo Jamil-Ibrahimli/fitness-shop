@@ -34,6 +34,17 @@
   color: var(--c-gray-700);
 }
 
+.phone {
+  font-size: var(--fs-s);
+  color: var(--c-gray-700);
+}
+
+.phone b {
+  font-weight: 600;
+  color: var(--c-ink);
+  white-space: nowrap;
+}
+
 .hours {
   font-size: var(--fs-xs);
   color: var(--c-gray-600);
@@ -53,7 +64,8 @@
   .side {
     grid-column: 1 / span 3;
     position: sticky;
-    top: calc(var(--header-h) + 24px);
+    top: calc(var(--header-offset) + 24px);
+    transition: top 350ms var(--ease);
     padding-top: 20px;
   }
 

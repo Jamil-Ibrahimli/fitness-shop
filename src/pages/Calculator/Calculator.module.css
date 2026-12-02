@@ -65,7 +65,8 @@
   .result {
     grid-column: 8 / -1;
     position: sticky;
-    top: calc(var(--header-h) + 24px);
+    top: calc(var(--header-offset) + 24px);
+    transition: top 350ms var(--ease);
   }
 }
 

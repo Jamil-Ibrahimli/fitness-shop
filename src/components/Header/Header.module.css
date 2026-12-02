@@ -2,8 +2,18 @@
   position: sticky;
   top: 0;
   z-index: 50;
-  background: var(--c-bg);
-  border-bottom: 1px solid var(--c-ink);
+  background: white;
+  transition: transform 350ms var(--ease), box-shadow 350ms var(--ease);
+}
+
+/* спрятана при прокрутке вниз — плавно уезжает вверх */
+.isHidden {
+  transform: translateY(-100%);
+}
+
+/* показываем, только если на шапку перешли клавишей Tab (после клика мышью фокус не держит её на экране) */
+.isHidden:has(:focus-visible) {
+  transform: none;
 }
 
 .bar {
@@ -86,6 +96,127 @@
 @media (min-width: 540px) {
   .logoSub {
     display: inline;
+  }
+}
+
+/* правая часть шапки: меню (компьютер), корзина, кнопка «Menyu» (телефон) */
+.right {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* ---------- корзина ---------- */
+
+/* в том же стиле, что плашка WhatsApp: белая плашка, внутри светлый квадрат с тележкой */
+.cart {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 46px;
+  height: 46px;
+  padding: 4px;
+  background: #fff;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: 14px;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 4px 12px -6px rgb(0 0 0 / 0.1);
+  transition:
+    transform 220ms var(--ease),
+    box-shadow 220ms var(--ease),
+    border-color 220ms var(--ease);
+}
+
+.cartIcon {
+  display: grid;
+  place-items: center;
+  width: 100%;
+  height: 100%;
+  border-radius: 10px;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  transition:
+    transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 220ms var(--ease),
+    color 220ms var(--ease);
+}
+
+.cart:hover {
+  transform: translateY(-1px);
+  border-color: rgb(0 0 0 / 0.14);
+  box-shadow:
+    0 2px 4px rgb(0 0 0 / 0.04),
+    0 12px 24px -12px rgb(0 0 0 / 0.3);
+}
+
+.cart:hover .cartIcon {
+  background: var(--c-ink);
+  color: #fff;
+  transform: scale(1.06);
+}
+
+.cart:active {
+  transform: scale(0.96);
+}
+
+/* открыта страница корзины — квадрат красный */
+.cartActive .cartIcon,
+.cartActive:hover .cartIcon {
+  background: var(--c-accent);
+  color: #fff;
+}
+
+.cart:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px #fff,
+    0 0 0 4px var(--c-ink);
+}
+
+@media (min-width: 960px) {
+  .cart {
+    width: 52px;
+    height: 52px;
+    padding: 6px;
+    border-radius: 16px;
+  }
+}
+
+/* число товаров: красный кружок; «подпрыгивает», когда число меняется */
+.cartCount {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+  display: grid;
+  place-items: center;
+  min-width: 20px;
+  height: 20px;
+  padding: 0 5px;
+  border: 2px solid #fff;
+  border-radius: 10px;
+  background: var(--c-accent);
+  color: #fff;
+  font-family: var(--ff-display);
+  font-size: 0.6875rem;
+  font-weight: 700;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+  animation: cartBump 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes cartBump {
+  0% {
+    transform: scale(0.4);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cartCount {
+    animation: none;
   }
 }
 
@@ -270,28 +401,93 @@
     background: var(--c-accent);
     transform: scaleX(1);
   }
-  /* Кнопка WhatsApp: белая плашка, зелёный квадратик с иконкой, «Bizə yazın» */
-  .waLink {
-    display: inline-flex;
+  /* WhatsApp на компьютере: белая плашка со значком; по нажатию слева плавно выезжает номер */
+  .wa {
+    display: flex;
     align-items: center;
-    gap: 12px;
     height: 52px;
-    padding: 6px 20px 6px 6px;
+    padding: 6px;
     background: #fff;
-    color: var(--c-ink);
     border: 1px solid rgb(0 0 0 / 0.08);
     border-radius: 16px;
     box-shadow:
       0 1px 2px rgb(0 0 0 / 0.04),
       0 4px 12px -6px rgb(0 0 0 / 0.1);
-    text-decoration: none;
     transition:
-      transform 220ms var(--ease),
-      box-shadow 220ms var(--ease),
-      border-color 220ms var(--ease);
+      box-shadow 300ms var(--ease),
+      border-color 300ms var(--ease);
   }
 
-  .waIcon {
+  /* открывается при наведении мыши; по клику и клавишей Tab — тоже */
+  .wa:hover,
+  .waOpen {
+    border-color: rgb(37 211 102 / 0.45);
+    box-shadow:
+      0 2px 4px rgb(0 0 0 / 0.04),
+      0 12px 24px -12px rgb(37 211 102 / 0.5);
+  }
+
+  /* ширина 0 → по содержимому: плашка плавно раздвигается */
+  .waReveal {
+    display: grid;
+    grid-template-columns: 0fr;
+    transition: grid-template-columns 450ms var(--ease);
+  }
+
+  .wa:hover .waReveal,
+  .waOpen .waReveal {
+    grid-template-columns: 1fr;
+  }
+
+  .waNumber {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    overflow: hidden;
+
+    line-height: 1;
+    white-space: nowrap;
+    opacity: 0;
+    transform: translateX(16px);
+    transition:
+      opacity 250ms var(--ease),
+      transform 450ms var(--ease);
+    user-select: all; /* номер выделяется целиком — удобно скопировать */
+  }
+
+  .wa:hover .waNumber,
+  .waOpen .waNumber {
+    opacity: 1;
+    transform: none;
+    transition-delay: 120ms, 0ms;
+  }
+
+  /* отступы — у строк, а не у блока: закрытый блок сжимается ровно до нуля */
+  .waNumber small,
+  .waNumber b {
+    padding: 0 14px 0 12px;
+  }
+
+  .waNumber small {
+    font-family: var(--ff-display);
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: var(--ls-caps);
+    text-transform: uppercase;
+    color: var(--c-gray-600);
+    user-select: none;
+  }
+
+  .waNumber b {
+    font-family: var(--ff-body);
+    font-size: 1.0625rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+    color: var(--c-ink);
+  }
+
+  .waToggle {
     display: grid;
     place-items: center;
     width: 38px;
@@ -300,37 +496,32 @@
     border-radius: 10px;
     background: #25d366;
     color: #fff;
-    transition: transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    cursor: pointer;
+    transition:
+      transform 320ms cubic-bezier(0.34, 1.56, 0.64, 1),
+      background-color 220ms var(--ease);
   }
 
-  .waText {
-    font-family: var(--ff-body);
-    font-size: 1.0625rem;
-    font-weight: 600;
-    line-height: 1;
-    white-space: nowrap;
-  }
-
-  .waLink:hover {
-    transform: translateY(-1px);
-    border-color: rgb(37 211 102 / 0.45);
-    box-shadow:
-      0 2px 4px rgb(0 0 0 / 0.04),
-      0 12px 24px -10px rgb(37 211 102 / 0.45);
-  }
-
-  .waLink:hover .waIcon {
+  .waToggle:hover {
     transform: scale(1.06);
+    background: #1ebe5b;
   }
 
-  .waLink:active {
-    transform: translateY(0) scale(0.98);
+  .waToggle:active {
+    transform: scale(0.94);
   }
 
-  .waLink:focus-visible {
+  .waToggle:focus-visible {
     outline: none;
     box-shadow:
-      0 0 0 2px var(--c-bg),
+      0 0 0 2px #fff,
       0 0 0 4px #25d366;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .waReveal,
+  .waNumber {
+    transition: none;
   }
 }

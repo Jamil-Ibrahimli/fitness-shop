@@ -1,19 +1,29 @@
-import { useEffect, useRef, useState } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type ReactNode } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { WhatsAppIcon } from '../../components/Icons/Icons'
+import { ArrowIcon, CartIcon, CheckIcon, WhatsAppIcon } from '../../components/Icons/Icons'
 import { ProductCard } from '../../components/ProductCard/ProductCard'
 import { ProductImage } from '../../components/ProductImage/ProductImage'
 import { SectionHead } from '../../components/SectionHead/SectionHead'
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge'
 import { VariantPicker } from '../../components/VariantPicker/VariantPicker'
 import { getCategoryLabel, getProduct, products, statusHints } from '../../data/products'
+import { store } from '../../data/store'
 import type { NutritionFact, Product as ProductType } from '../../data/types'
 import { formatNumber, formatPrice } from '../../lib/format'
+import { addToCart } from '../../lib/cart'
+import { accusative } from '../../lib/flavor'
 import { capsLang, fullName } from '../../lib/product'
+import { useIsDesktop } from '../../lib/useIsDesktop'
 import { usePageMeta } from '../../lib/usePageMeta'
-import { orderLink } from '../../lib/whatsapp'
+import { orderLink, quickOrderLink } from '../../lib/whatsapp'
 import { NotFound } from '../NotFound/NotFound'
 import styles from './Product.module.css'
+
+// «dadı» → «Dadı» (az: i → İ)
+const capitalize = (s: string) => s.charAt(0).toLocaleUpperCase('az') + s.slice(1)
+
+// QR-код нужен только на компьютере — на телефон его код не загружается
+const WaQr = lazy(() => import('../../components/WaQr/WaQr'))
 
 export function Product() {
   const { slug = '' } = useParams()
@@ -45,8 +55,16 @@ function ProductView({ product }: { product: ProductType }) {
   const values = product.variants?.values ?? []
   const [picked, setPicked] = useState<string | null>(values.length === 1 ? values[0] : null)
   const [error, setError] = useState<string | null>(null)
+  const [attempt, setAttempt] = useState(0)
   const needsVariant = values.length > 1
   const ready = !needsVariant || picked !== null
+  // «добавлено в корзину» — галочка на кнопке на пару секунд и ссылка в корзину
+  const [added, setAdded] = useState(false)
+  const addedTimer = useRef(0)
+  useEffect(() => () => clearTimeout(addedTimer.current), [])
+  const isDesktop = useIsDesktop()
+  // в QR то же сообщение, что у кнопки; вкус не выбран — спросим в чате «какие есть вкусы?»
+  const qrLink = ready ? orderLink(product, picked ?? undefined) : quickOrderLink(product)
 
   const orderRef = useRef<HTMLDivElement>(null)
   const [orderVisible, setOrderVisible] = useState(true)
@@ -70,29 +88,51 @@ function ProductView({ product }: { product: ProductType }) {
   const pick = (v: string) => {
     setPicked(v)
     setError(null)
+    setAdded(false)
   }
 
   const askForVariant = () => {
+    setAttempt((n) => n + 1)
     setError(`Əvvəlcə ${product.variants?.label ?? 'variant'} seçin — nəyi gətirəcəyimizi dərhal bilək.`)
     const el = orderRef.current
     el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
     el?.querySelector<HTMLInputElement>('input[type="radio"]')?.focus({ preventScroll: true })
   }
 
-  const ctaLabel = product.status === 'soon' ? 'Nə vaxt olacaq?' : 'WhatsApp-da sifariş edin'
+  const onAdd = () => {
+    if (!ready) return askForVariant()
+    addToCart(product.slug, picked ?? undefined)
+    setAdded(true)
+    clearTimeout(addedTimer.current)
+    addedTimer.current = window.setTimeout(() => setAdded(false), 2500)
+  }
 
-  const renderCta = (className: string, label = ctaLabel) =>
+  const ctaLabel = product.status === 'soon' ? 'Nə vaxt olacaq?' : 'Sifariş edin'
+
+  // вкус выбран — ссылка в WhatsApp; не выбран — кнопка, которая просит выбрать вкус
+  const renderCta = (className: string, content: ReactNode) =>
     ready ? (
       <a className={className} href={orderLink(product, picked ?? undefined)} target="_blank" rel="noopener noreferrer">
-        <WhatsAppIcon size={20} />
-        {label}
+        {content}
       </a>
     ) : (
       <button type="button" className={className} onClick={askForVariant}>
-        <WhatsAppIcon size={20} />
-        {label}
+        {content}
       </button>
     )
+
+  // большая кнопка заказа: зелёный значок WhatsApp (как в шапке), надпись, стрелка
+  const mainCta = (
+    <>
+      <span className={styles.ctaIcon} aria-hidden="true">
+        <WhatsAppIcon size={24} />
+      </span>
+      <span className={styles.ctaText}>
+        <b>{ctaLabel}</b>
+      </span>
+      <ArrowIcon size={20} className={styles.ctaArrow} />
+    </>
+  )
 
   const rows = nutritionRows(product)
   const s = product.perServing
@@ -154,10 +194,52 @@ function ProductView({ product }: { product: ProductType }) {
 
             <div ref={orderRef} className={styles.order}>
               {product.variants && needsVariant && (
-                <VariantPicker variants={product.variants} value={picked} onChange={pick} error={error} />
+                <VariantPicker variants={product.variants} value={picked} onChange={pick} error={error} attempt={attempt} />
               )}
-              {renderCta(styles.cta)}
-              <p className={styles.ctaNote}>Hazır mesajla WhatsApp açılacaq. Ön ödəniş tələb olunmur.</p>
+              <div className={styles.ctaRow}>
+                {renderCta(styles.cta, mainCta)}
+                {product.status !== 'soon' && (
+                  <button
+                    type="button"
+                    className={[styles.addBtn, added && styles.addBtnDone].filter(Boolean).join(' ')}
+                    onClick={onAdd}
+                  >
+                    <span className={styles.addIcon} aria-hidden="true">
+                      {added ? <CheckIcon size={22} /> : <CartIcon size={22} />}
+                    </span>
+                    <span className={styles.ctaText}>
+                      <b>{added ? 'Səbətə əlavə olundu' : 'Səbətə əlavə edin'}</b>
+                    </span>
+                  </button>
+                )}
+              </div>
+              {added && (
+                <Link to="/sebet" className={styles.toCart}>
+                  Səbətə keçin
+                  <ArrowIcon size={16} />
+                </Link>
+              )}
+
+              {/* только компьютер: заказ с телефона по QR-коду или по номеру */}
+              {isDesktop && (
+                <div className={styles.qr}>
+                  <Suspense fallback={<div className={styles.qrCode} />}>
+                    <WaQr value={qrLink} size={128} className={styles.qrCode} />
+                  </Suspense>
+                  <div className={styles.qrText}>
+                    <p className={styles.qrTitle}>Telefonla sifariş edin</p>
+                    <p>Telefonun kamerasını koda tutun — WhatsApp-da hazır mesaj açılacaq, sadəcə göndərin.</p>
+                    {needsVariant && !picked && product.variants && (
+                      <p className={styles.qrHint}>
+                        {capitalize(accusative(product.variants.label))} seçsəniz, kod da yenilənəcək.
+                      </p>
+                    )}
+                    <p className={styles.qrPhone}>
+                      və ya nömrə: <b>{store.phoneDisplay}</b>
+                    </p>
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </div>
@@ -241,7 +323,13 @@ function ProductView({ product }: { product: ProductType }) {
           <span className={styles.stickyName}>{picked ?? product.name}</span>
           <span className={styles.stickyValue}>{formatPrice(product.price)}</span>
         </div>
-        {renderCta(styles.stickyCta, product.status === 'soon' ? 'Soruşun' : 'Sifariş edin')}
+        {renderCta(
+          styles.stickyCta,
+          <>
+            <WhatsAppIcon size={20} />
+            {product.status === 'soon' ? 'Soruşun' : 'Sifariş edin'}
+          </>,
+        )}
       </div>
     </>
   )

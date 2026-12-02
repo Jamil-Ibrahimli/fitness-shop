@@ -14,6 +14,11 @@ html {
   scroll-padding-top: calc(var(--header-h) + 16px);
 }
 
+/* шапка спрятана — липкие блоки поднимаются к самому верху */
+html.header-hidden {
+  --header-offset: 0px;
+}
+
 body {
   min-height: 100vh;
   background: var(--c-bg);
@@ -111,6 +116,17 @@ p {
   clip: rect(0 0 0 0);
   white-space: nowrap;
   border: 0;
+}
+
+/* только на компьютере (номер телефона рядом со ссылками WhatsApp) */
+.desktop-only {
+  display: none !important;
+}
+
+@media (min-width: 960px) {
+  .desktop-only {
+    display: revert !important;
+  }
 }
 
 .skip-link {

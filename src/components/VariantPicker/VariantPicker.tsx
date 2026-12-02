@@ -7,9 +7,11 @@ interface Props {
   value: string | null
   onChange: (value: string) => void
   error?: string | null
+  /** Номер попытки: растёт при каждом нажатии без выбора — кнопки вкусов каждый раз «встряхиваются». */
+  attempt?: number
 }
 
-export function VariantPicker({ variants, value, onChange, error }: Props) {
+export function VariantPicker({ variants, value, onChange, error, attempt = 0 }: Props) {
   const name = useId()
   const errorId = `${name}-error`
   const legend = variants.label.charAt(0).toUpperCase() + variants.label.slice(1)
@@ -23,7 +25,7 @@ export function VariantPicker({ variants, value, onChange, error }: Props) {
         {legend}
         {value && <span className={styles.current}> — {value}</span>}
       </legend>
-      <div className={styles.options}>
+      <div key={attempt} className={[styles.options, error && attempt > 0 && styles.shake].filter(Boolean).join(' ')}>
         {variants.values.map((v) => (
           <label key={v} className={styles.option}>
             <input type="radio" name={name} value={v} checked={value === v} onChange={() => onChange(v)} />
@@ -33,6 +35,9 @@ export function VariantPicker({ variants, value, onChange, error }: Props) {
       </div>
       {error && (
         <p id={errorId} className={styles.error} role="alert">
+          <span className={styles.errorIcon} aria-hidden="true">
+            !
+          </span>
           {error}
         </p>
       )}

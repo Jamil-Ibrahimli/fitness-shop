@@ -81,7 +81,8 @@
   .art {
     grid-column: 1 / span 4;
     position: sticky;
-    top: calc(var(--header-h) + 24px);
+    top: calc(var(--header-offset) + 24px);
+    transition: top 350ms var(--ease);
     padding: 36px 32px;
   }
 

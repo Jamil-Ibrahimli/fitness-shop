@@ -181,6 +181,9 @@ export function Home() {
                       <WhatsAppIcon size={18} />
                       WhatsApp-da məsləhət alın
                     </a>
+                    <span className={styles.heroPhone}>
+                      və ya nömrə: <b>{store.phoneDisplay}</b>
+                    </span>
                   </div>
                 </div>
               </div>
@@ -305,6 +308,9 @@ export function Home() {
                     <ArrowIcon size={16} />
                   </Link>
                 </div>
+                <p className={styles.helpPhone}>
+                  və ya nömrə: <b>{store.phoneDisplay}</b>
+                </p>
               </div>
             </div>
           </section>

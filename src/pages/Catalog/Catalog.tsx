@@ -1,6 +1,7 @@
 import { ProductBrowser } from '../../components/ProductBrowser/ProductBrowser'
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge'
 import { products, statusHints } from '../../data/products'
+import { store } from '../../data/store'
 import type { ProductStatus } from '../../data/types'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { generalMessage, waLink } from '../../lib/whatsapp'
@@ -28,7 +29,7 @@ export function Catalog() {
               <a href={waLink(generalMessage)} target="_blank" rel="noopener noreferrer">
                 yazın
               </a>
-              , məqsəd və büdcəyə görə seçməyə kömək edək.
+              <span className="desktop-only"> ({store.phoneDisplay})</span>, məqsəd və büdcəyə görə seçməyə kömək edək.
             </p>
           </div>
         </div>

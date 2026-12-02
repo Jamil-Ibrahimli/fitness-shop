@@ -1,6 +1,7 @@
 import { BrowserRouter, Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout/Layout'
 import { Calculator } from './pages/Calculator/Calculator'
+import { Cart } from './pages/Cart/Cart'
 import { Catalog } from './pages/Catalog/Catalog'
 import { Faq } from './pages/Faq/Faq'
 import { Guide } from './pages/Guide/Guide'
@@ -21,6 +22,7 @@ export default function App() {
           <Route path="guides/:slug" element={<Guide />} />
           <Route path="calculator" element={<Calculator />} />
           <Route path="faq" element={<Faq />} />
+          <Route path="sebet" element={<Cart />} />
           <Route path="*" element={<NotFound />} />
         </Route>
       </Routes>

@@ -31,6 +31,9 @@ export function Faq() {
             <WhatsAppIcon size={18} />
             WhatsApp-da soruşun
           </Button>
+          <p className={`${styles.phone} desktop-only`}>
+            və ya nömrə: <b>{store.phoneDisplay}</b>
+          </p>
           <p className={styles.hours}>{store.hours}</p>
         </aside>
 
