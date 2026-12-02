@@ -1,5 +1,6 @@
 import { useId } from 'react'
 import type { ProductVariants } from '../../data/types'
+import { flavorColor } from '../../lib/flavor'
 import styles from './VariantPicker.module.css'
 
 interface Props {
@@ -29,7 +30,11 @@ export function VariantPicker({ variants, value, onChange, error, attempt = 0 }:
         {variants.values.map((v) => (
           <label key={v} className={styles.option}>
             <input type="radio" name={name} value={v} checked={value === v} onChange={() => onChange(v)} />
-            <span>{v}</span>
+            <span>
+              {/* цветной кружок: шоколад — коричневый, ваниль — кремовый и т.д. */}
+              <i className={styles.swatch} style={{ background: flavorColor(v) }} aria-hidden="true" />
+              {v}
+            </span>
           </label>
         ))}
       </div>

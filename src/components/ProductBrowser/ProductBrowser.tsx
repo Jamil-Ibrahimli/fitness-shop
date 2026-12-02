@@ -100,6 +100,14 @@ export function ProductBrowser({ simple = false, category, onCategoryChange, id 
                 aria-pressed={activeCat === null}
                 onClick={() => update({ cat: null })}
               >
+                <span className={styles.chipIcon} aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                    <rect x="4" y="4" width="7" height="7" rx="1.5" />
+                    <rect x="13" y="4" width="7" height="7" rx="1.5" />
+                    <rect x="4" y="13" width="7" height="7" rx="1.5" />
+                    <rect x="13" y="13" width="7" height="7" rx="1.5" />
+                  </svg>
+                </span>
                 Hamısı <span className={styles.count}>{countFor(null)}</span>
               </button>
               {usedCategories.map((c) => (
@@ -108,9 +116,14 @@ export function ProductBrowser({ simple = false, category, onCategoryChange, id 
                   type="button"
                   className={styles.chip}
                   aria-pressed={activeCat === c.id}
+                  title={c.short ? c.label : undefined}
+                  aria-label={c.short ? `${c.label}, ${countFor(c.id)}` : undefined}
                   onClick={() => update({ cat: c.id })}
                 >
-                  {c.label} <span className={styles.count}>{countFor(c.id)}</span>
+                  <span className={styles.chipIcon} aria-hidden="true">
+                    <img src={`/images/categories/${c.id}.webp`} alt="" width="26" height="26" loading="lazy" decoding="async" />
+                  </span>
+                  {c.short ?? c.label} <span className={styles.count}>{countFor(c.id)}</span>
                 </button>
               ))}
             </div>

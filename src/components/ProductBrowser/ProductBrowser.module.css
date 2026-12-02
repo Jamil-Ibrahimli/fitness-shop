@@ -18,7 +18,8 @@
 
 .chips {
   display: flex;
-  gap: 6px;
+  gap: 8px;
+  padding-block: 4px 6px;
   margin-inline: calc(var(--gutter) * -1);
   padding-inline: var(--gutter);
   overflow-x: auto;
@@ -29,44 +30,111 @@
   display: none;
 }
 
+/* кнопка категории: белая плашка, слева картинка категории, справа число в кружке */
 .chip {
   display: inline-flex;
   flex-shrink: 0;
   align-items: center;
-  gap: 6px;
-  min-height: var(--tap);
-  padding: 0 14px;
-  border: 1px solid var(--c-line);
-  border-radius: var(--r-s);
+  gap: 8px;
+  min-height: 48px;
+  padding: 5px 8px 5px 5px;
+  border: 1px solid rgb(0 0 0 / 0.08);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.04),
+    0 3px 10px -6px rgb(0 0 0 / 0.12);
   font-family: var(--ff-display);
   font-size: 0.875rem;
-  font-weight: 500;
+  font-weight: 600;
   letter-spacing: 0.05em;
   text-transform: uppercase;
   white-space: nowrap;
   transition:
-    border-color var(--dur) var(--ease),
-    background-color var(--dur) var(--ease),
-    color var(--dur) var(--ease);
+    transform 200ms var(--ease),
+    box-shadow 200ms var(--ease),
+    border-color 200ms var(--ease),
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
 }
 
-.chip:hover {
-  border-color: var(--c-ink);
+.chipIcon {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  transition:
+    transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    background-color 200ms var(--ease);
 }
 
-.chip[aria-pressed='true'] {
-  background: var(--c-ink);
-  border-color: var(--c-ink);
-  color: var(--c-on-dark);
+.chipIcon img {
+  width: 28px;
+  height: 28px;
+  object-fit: contain;
 }
 
 .count {
+  display: inline-grid;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 6px;
+  border-radius: 11px;
+  background: var(--c-bg);
   font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0;
   color: var(--c-gray-600);
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
+}
+
+@media (hover: hover) {
+  .chip:hover {
+    transform: translateY(-1px);
+    border-color: rgb(0 0 0 / 0.16);
+    box-shadow:
+      0 2px 4px rgb(0 0 0 / 0.04),
+      0 10px 20px -12px rgb(0 0 0 / 0.3);
+  }
+
+  .chip:hover .chipIcon {
+    transform: scale(1.08);
+  }
+}
+
+.chip:active {
+  transform: scale(0.97);
+}
+
+/* выбранная: тёмная плашка, картинка на белом, число — оранжевый кружок */
+.chip[aria-pressed='true'] {
+  border-color: var(--c-ink);
+  background: var(--c-ink);
+  color: #fff;
+  box-shadow: 0 8px 18px -10px rgb(0 0 0 / 0.55);
+}
+
+.chip[aria-pressed='true'] .chipIcon {
+  background: #fff;
 }
 
 .chip[aria-pressed='true'] .count {
-  color: var(--c-accent);
+  background: var(--c-accent);
+  color: #fff;
+}
+
+.chip:focus-visible {
+  outline: none;
+  box-shadow:
+    0 0 0 2px var(--c-bg),
+    0 0 0 4px var(--c-accent);
 }
 
 /* Главная: одна плашка «что выбрано» вместо прокручиваемой строки */
@@ -96,7 +164,8 @@
 }
 
 .currentChip .count {
-  color: var(--c-accent);
+  background: var(--c-accent);
+  color: #fff;
 }
 
 .clear {
@@ -142,11 +211,11 @@
 .switch {
   position: relative;
   flex-shrink: 0;
-  width: 38px;
-  height: 22px;
-  border: 1.5px solid var(--c-ink);
-  border-radius: var(--r-s);
-  transition: background-color var(--dur) var(--ease);
+  width: 44px;
+  height: 26px;
+  border-radius: 13px;
+  background: var(--c-line);
+  transition: background-color 220ms var(--ease);
 }
 
 .switch::after {
@@ -154,21 +223,20 @@
   position: absolute;
   top: 3px;
   left: 3px;
-  width: 13px;
-  height: 13px;
-  background: var(--c-ink);
-  transition:
-    transform var(--dur) var(--ease),
-    background-color var(--dur) var(--ease);
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: #fff;
+  box-shadow: 0 1px 3px rgb(0 0 0 / 0.25);
+  transition: transform 260ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .toggle input:checked + .switch {
-  background: var(--c-ink);
+  background: var(--c-accent);
 }
 
 .toggle input:checked + .switch::after {
-  transform: translateX(16px);
-  background: var(--c-accent);
+  transform: translateX(18px);
 }
 
 .toggle input:focus-visible + .switch {
