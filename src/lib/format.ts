@@ -9,6 +9,8 @@ export function formatNumber(value: number): string {
   return sign + grouped + (dec ? `,${dec}` : '')
 }
 
+/** Цена: целая — без копеек (65 ₼), дробная — всегда две цифры (60,20 ₼, а не 60,2 ₼). */
 export function formatPrice(value: number): string {
-  return `${formatNumber(value)} ₼`
+  const [int, dec] = formatNumber(Math.round(value * 100) / 100).split(',')
+  return `${int}${dec ? ',' + dec.padEnd(2, '0') : ''} ₼`
 }

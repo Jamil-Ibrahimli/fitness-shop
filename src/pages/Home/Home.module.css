@@ -459,8 +459,9 @@
 @media (min-width: 960px) {
   .hits {
     grid-auto-flow: row;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 40px 24px;
+    /* большая карточка 2×2 + 6 маленьких в 3 колонки по 2 ряда = 7 хитов без пустых мест */
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 40px 20px;
     margin-inline: 0;
     padding: 0;
     overflow: visible;

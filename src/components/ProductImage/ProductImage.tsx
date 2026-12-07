@@ -7,7 +7,7 @@ type Shape = 'jar' | 'bag' | 'bottle' | 'shaker' | 'loop'
 
 function shapeFor(product: Product): Shape {
   if (product.category === 'gainer') return 'bag'
-  if (product.category === 'health') return 'bottle'
+  if (product.category === 'health' || product.category === 'men') return 'bottle'
   if (product.category === 'accessories') return product.slug.includes('shaker') ? 'shaker' : 'loop'
   return 'jar'
 }

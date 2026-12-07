@@ -124,7 +124,7 @@ export function Header() {
             >
               <div className={styles.waReveal} id="hdr-wa-number" aria-hidden={!waOpen}>
                 <div className={styles.waNumber}>
-                  <small>Əlagə</small>
+                  <small>Əlaqə</small>
                   <b>{store.phoneDisplay}</b>
                 </div>
               </div>

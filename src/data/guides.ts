@@ -38,8 +38,8 @@ export const guides: Guide[] = [
       },
     ],
     related: {
-      productSlug: 'dymatize-iso100',
-      text: 'Defisitdə zülalı izolyatla tamamlamaq rahatdır: 25 q zülal və demək olar ki, sıfır karbohidrat.',
+      productSlug: 'cgn-whey-protein-isolate',
+      text: 'Defisitdə zülalı izolyatla tamamlamaq rahatdır: porsiyada 27 q zülal və cəmi 150 kkal.',
     },
   },
   {
@@ -75,8 +75,8 @@ export const guides: Guide[] = [
       },
     ],
     related: {
-      productSlug: 'on-gold-standard-whey',
-      text: 'Zülalı yeməklə tamamlaya bilmirsinizsə — bir porsiya Gold Standard 24 q verir.',
+      productSlug: 'nutricost-whey-concentrate',
+      text: 'Zülalı yeməklə tamamlaya bilmirsinizsə — bir porsiya Nutricost zərdab proteini 25 q verir.',
     },
   },
   {
@@ -111,10 +111,6 @@ export const guides: Guide[] = [
         text: 'Protein rasiona əlavədir. Tərəvəzi, yarmaları və normal əti əvəz etmir.',
       },
     ],
-    related: {
-      productSlug: 'shaker-700',
-      text: 'Çantada axmayan şeyker həyatı xeyli asanlaşdırır.',
-    },
   },
   {
     slug: 'protein-yoxsa-geyner',
@@ -190,8 +186,8 @@ export const guides: Guide[] = [
       },
     ],
     related: {
-      productSlug: 'on-micronized-creatine',
-      text: 'Kataloqda Optimum Nutrition-un təmiz monohidratı var — bir banka iki aya bəs edir.',
+      productSlug: 'cgn-creatine-monohydrate',
+      text: 'Kataloqda California Gold Nutrition-un təmiz monohidratı var — gündə 5 q ilə bir banka üç aya bəs edir.',
     },
   },
 ]

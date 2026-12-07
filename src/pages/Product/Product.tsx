@@ -6,7 +6,7 @@ import { ProductImage } from '../../components/ProductImage/ProductImage'
 import { SectionHead } from '../../components/SectionHead/SectionHead'
 import { StatusBadge } from '../../components/StatusBadge/StatusBadge'
 import { VariantPicker } from '../../components/VariantPicker/VariantPicker'
-import { getCategoryLabel, getProduct, products, statusHints } from '../../data/products'
+import { getCategoryLabel, getProduct, hits, products, statusHints } from '../../data/products'
 import { store } from '../../data/store'
 import type { NutritionFact, Product as ProductType } from '../../data/types'
 import { formatNumber, formatPrice } from '../../lib/format'
@@ -145,7 +145,7 @@ function ProductView({ product }: { product: ProductType }) {
 
   const related = [
     ...products.filter((p) => p.category === product.category && p.slug !== product.slug),
-    ...products.filter((p) => p.isHit && p.category !== product.category && p.slug !== product.slug),
+    ...hits.filter((p) => p.category !== product.category && p.slug !== product.slug),
   ].slice(0, 4)
 
   // Разделы ниже показываются, только если для них есть данные. Номера идут подряд.

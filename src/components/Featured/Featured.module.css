@@ -26,23 +26,265 @@
   color: var(--c-accent);
 }
 
+/* «3 / 7» справа в строке заголовка */
+.counter {
+  margin-left: auto;
+  color: var(--c-on-dark);
+  font-variant-numeric: tabular-nums;
+}
+
 /* фото на светлой панели */
 .media {
   position: relative;
-  display: block;
   border-radius: 10px;
   overflow: hidden;
 }
 
+/* лента фото: листается пальцем, всегда останавливается ровно на одном фото */
+.track {
+  display: flex;
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.slide {
+  flex: 0 0 100%;
+  display: block;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+
 /* выше рамка и меньше внутренние поля — товар крупнее */
-.media > div {
+.slide > div {
   aspect-ratio: 1 / 1;
 }
 
-/* в файлах фото вокруг товара много белого поля — приближаем, поля уходят за край рамки */
-.media img {
-  padding: 4% 4% 2%;
-  transform: scale(1.25);
+/* поля внутри рамки — товар не упирается в края, даже если на исходном фото белого поля почти нет */
+.slide img {
+  padding: 11% 11% 9%;
+  transform: none;
+}
+
+/* ---------- подсказка «листайте»: палец ---------- */
+
+/* Один жест — 3 с, один раз. Затемнение держится весь жест и гаснет в конце (3 с). */
+.swipeHint {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(circle at 50% 50%, rgb(0 0 0 / 0.32), rgb(0 0 0 / 0.12) 70%);
+  pointer-events: none; /* касания проходят к фото — свайп работает сразу */
+  animation: hintFade 3s linear both;
+}
+
+@keyframes hintFade {
+  0% {
+    opacity: 0;
+  }
+  5%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.gesture {
+  position: relative;
+  width: 72px;
+  height: 72px;
+}
+
+/* рука: белая, с тёмным контуром и тенью — видна и на светлом, и на тёмном фото */
+.hand {
+  position: absolute;
+  inset: 0;
+  animation: handSwipe 3s cubic-bezier(0.45, 0, 0.25, 1) 1;
+}
+
+.hand svg {
+  display: block;
+  fill: #fff;
+  stroke: rgb(20 20 20 / 0.85);
+  stroke-width: 0.9;
+  stroke-linejoin: round;
+  paint-order: stroke;
+  filter: drop-shadow(0 6px 10px rgb(0 0 0 / 0.35));
+}
+
+/* точка касания под кончиком пальца (в рисунке он на 34,5 × 18 px) */
+.touch {
+  position: absolute;
+  left: 22.5px;
+  top: 6px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.55);
+  box-shadow: 0 0 0 6px rgb(255 255 255 / 0.22);
+  animation: touchDot 3s ease-out 1;
+}
+
+/* след пальца: от точки старта до текущего положения, гаснет после отрыва */
+.trail {
+  position: absolute;
+  top: 15px;
+  left: -15.5px; /* кончик пальца в конце пути: 34,5 − 50 */
+  width: 90px; /* путь пальца: от +40 до −50 px */
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(to right, rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.15));
+  transform-origin: right center;
+  animation: trail 3s cubic-bezier(0.45, 0, 0.25, 1) 1;
+}
+
+@keyframes handSwipe {
+  0% {
+    opacity: 0;
+    transform: translateX(40px) scale(1.12);
+  }
+  12% {
+    opacity: 1;
+    transform: translateX(40px) scale(1);
+  }
+  22% {
+    transform: translateX(40px) scale(0.92); /* нажал */
+  }
+  62% {
+    transform: translateX(-50px) scale(0.92); /* провёл влево */
+  }
+  72% {
+    opacity: 1;
+    transform: translateX(-50px) scale(1); /* отпустил */
+  }
+  86%,
+  100% {
+    opacity: 0;
+    transform: translateX(-50px) scale(1);
+  }
+}
+
+@keyframes touchDot {
+  0%,
+  18% {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+  24%,
+  62% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  76%,
+  100% {
+    opacity: 0;
+    transform: scale(1.7);
+  }
+}
+
+@keyframes trail {
+  0%,
+  22% {
+    opacity: 0.9;
+    transform: scaleX(0);
+  }
+  62% {
+    opacity: 0.9;
+    transform: scaleX(1);
+  }
+  82%,
+  100% {
+    opacity: 0;
+    transform: scaleX(1);
+  }
+}
+
+/* фото в такт пальцу чуть уезжает влево и возвращается — приоткрывает следующее */
+.peek {
+  animation: peek 3s cubic-bezier(0.45, 0, 0.25, 1) 1;
+}
+
+@keyframes peek {
+  0%,
+  22% {
+    transform: translateX(0);
+  }
+  62% {
+    transform: translateX(-40px);
+  }
+  84%,
+  100% {
+    transform: translateX(0);
+  }
+}
+
+/* ---------- точки под фото ---------- */
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 2px;
+  margin-top: 6px;
+}
+
+/* кнопка-точка: большая зона нажатия, видимая точка маленькая */
+.dot {
+  display: grid;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+}
+
+.dot::after {
+  content: '';
+  width: 7px;
+  height: 7px;
+  border-radius: 4px;
+  background: var(--c-gray-600);
+  transition:
+    width 250ms var(--ease),
+    background-color 250ms var(--ease);
+}
+
+.dot[aria-current='true']::after {
+  width: 20px;
+  background: var(--c-accent);
+}
+
+.dot:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: -2px;
+  border-radius: 6px;
+}
+
+/* ---------- данные: все хиты в одной ячейке, высота — по самому высокому ---------- */
+
+.info {
+  display: grid;
+}
+
+/* Смена мгновенная, без растворения: иначе на долю секунды цена пропадает и мигает.
+   Плавность дают сами числа — они пересчитываются со старых значений на новые. */
+.panel {
+  grid-area: 1 / 1;
+  display: flex;
+  flex-direction: column;
+  /* кнопка идёт сразу за содержимым; запас высоты (под самый «высокий» хит) остаётся внизу, под «Ətraflı» */
+  justify-content: flex-start;
+  min-width: 0;
+  visibility: hidden;
+}
+
+.panel.active {
+  visibility: visible;
 }
 
 .ribbon {
@@ -259,6 +501,8 @@ p.step {
   font-weight: 700;
   line-height: 1;
   color: var(--c-accent);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums; /* цифры одной ширины — при пересчёте цена не дрожит */
 }
 
 /* крупная кнопка заказа: выше и с крупной надписью, влезает в одну строку даже на 360px */
@@ -329,6 +573,17 @@ p.step {
 
   .caps {
     grid-column: 1 / -1;
+  }
+
+  /* фото и точки слева, данные справа */
+  .media,
+  .dots {
+    grid-column: 1;
+  }
+
+  .info {
+    grid-column: 2;
+    grid-row: 2 / span 2;
   }
 
   .brand {

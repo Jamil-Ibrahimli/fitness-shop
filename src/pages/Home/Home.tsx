@@ -9,7 +9,7 @@ import { ProductCard } from '../../components/ProductCard/ProductCard'
 import { Reveal } from '../../components/Reveal/Reveal'
 import { SectionHead } from '../../components/SectionHead/SectionHead'
 import { guides } from '../../data/guides'
-import { categories, products } from '../../data/products'
+import { categories, hits, products } from '../../data/products'
 import { store } from '../../data/store'
 import type { CategoryId } from '../../data/types'
 import { calculate } from '../../lib/calories'
@@ -30,13 +30,6 @@ const example = calculate({ sex: 'male', age: 30, height: 180, weight: 80, activ
 
 export function Home() {
   usePageMeta(null, store.description)
-
-  // Хиты: отмеченные isHit. Если таких нет — первые товары в наличии.
-  const marked = products.filter((p) => p.isHit)
-  const hits = (marked.length > 0 ? marked : products.filter((p) => p.status === 'in-stock')).slice(0, 5)
-
-  // Хит недели: товар с featured, иначе первый хит в наличии
-  const featured = products.find((p) => p.featured) ?? hits.find((p) => p.status === 'in-stock')
 
   // Категория в списке товаров на телефоне — её выбирают и плитки, и кнопки над списком
   const [cat, setCat] = useState<CategoryId | null>(null)
@@ -103,10 +96,10 @@ export function Home() {
           </section>
         </Reveal>
 
-        {/* 2. Хит недели: счётчики, выбор вкуса, заказ */}
-        {featured && (
+        {/* 2. Хиты: листается фото, данные под ним меняются на месте */}
+        {hits.length > 0 && (
           <Reveal>
-            <Featured product={featured} num="02" />
+            <Featured products={hits} num="02" />
           </Reveal>
         )}
 

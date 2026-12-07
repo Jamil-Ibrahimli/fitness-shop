@@ -249,19 +249,39 @@
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 24px;
+    gap: 12px;
   }
 
   .chips {
     flex-wrap: wrap;
+    gap: 5px;
     margin: 0;
     padding: 0;
     overflow: visible;
   }
 
+  /* компактнее, чтобы все категории помещались в одну строку */
+  .chip {
+    gap: 5px;
+    padding: 4px 5px 4px 4px;
+    font-size: 0.8125rem;
+  }
+
+  .chipIcon {
+    width: 32px;
+    height: 32px;
+  }
+
+  .count {
+    min-width: 20px;
+    height: 20px;
+    padding: 0 5px;
+  }
+
   .toggle {
     align-self: center;
     flex-shrink: 0;
+    gap: 8px;
   }
 }
 

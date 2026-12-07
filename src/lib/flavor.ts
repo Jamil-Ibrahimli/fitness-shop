@@ -3,10 +3,15 @@
  * Новый вкус без совпадения получит нейтральный серый кружок — ничего не сломается.
  */
 const rules: [RegExp, string][] = [
+  [/südlü şokolad/i, '#8a5a3b'],
   [/şokolad|brauni|kakao|qəhvə/i, '#5b3a24'],
   [/karamel/i, '#c47a35'],
+  [/darçın/i, '#a8642f'],
   [/peçenye|krem|cookie/i, '#cfa77c'],
   [/vanil/i, '#f1e2bb'],
+  [/qaragilə/i, '#4b5aa6'],
+  [/göy moruq/i, '#2f7fd6'],
+  [/üzüm/i, '#7b3f8c'],
   [/çiyələk|moruq/i, '#e4577a'],
   [/banan/i, '#f0d148'],
   [/qarpız/i, '#e5484d'],

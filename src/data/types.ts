@@ -5,7 +5,9 @@ export type CategoryId =
   | 'gainer'
   | 'creatine'
   | 'amino'
+  | 'preworkout'
   | 'health'
+  | 'men'
   | 'accessories'
 
 export interface Category {
@@ -68,11 +70,7 @@ export interface Product {
   note?: string[]
   /** Состав на порцию — только если точно знаешь (с этикетки). */
   perServing?: PerServing
-  /** Показывать в «Хитах» на главной. */
-  isHit?: boolean
-  /** «Həftənin hiti» — крупный блок на главной. Ставь одному товару. */
-  featured?: boolean
-  /* ---------- показатели доверия для «Həftənin hiti» — ТОЛЬКО реальные числа ---------- */
+  /* ---------- показатели доверия для блока хитов на главной — ТОЛЬКО реальные числа ---------- */
   /** Сколько штук продано → «340+ satılıb». */
   sold?: number
   /** Сколько положительных отзывов → «128 müsbət rəy». */
