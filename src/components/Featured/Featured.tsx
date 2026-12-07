@@ -310,14 +310,16 @@ export function Featured({ products, num }: Props) {
   const infoRef = useRef<HTMLDivElement>(null)
   const count = products.length
 
-  // любое касание фото или прокрутка — подсказка сразу пропадает
+  // подсказка пропадает от настоящего свайпа в сторону или нажатия на точку
+  // (просто касание фото, когда листают страницу вниз, её не убирает)
   const stopHint = () => setHint((h) => (h === 'done' ? h : 'done'))
 
   // Какой слайд сейчас в рамке — по прокрутке ленты (и при свайпе, и после нажатия на точку)
   const onScroll = () => {
     const el = trackRef.current
     if (!el) return
-    stopHint()
+    // палец ушёл вбок дальше 24 px — это свайп; мелкий сдвиг при вертикальной прокрутке не считается
+    if (Math.abs(el.scrollLeft - index * el.clientWidth) > 24) stopHint()
     const i = Math.round(el.scrollLeft / el.clientWidth)
     if (i !== index && i >= 0 && i < count) {
       setPrev(index)
@@ -350,21 +352,42 @@ export function Featured({ products, num }: Props) {
     return () => io.disconnect()
   }, [])
 
-  // Палец запускается, когда фото почти целиком на экране. Один раз за сеанс; без анимаций — не показываем.
+  // Палец запускается, когда фото почти целиком на экране и страница на нём остановилась (0,6 с без прокрутки):
+  // если блок пролетели мимо, подсказка не тратится. Один раз за сеанс; без анимаций — не показываем.
   useEffect(() => {
     const el = mediaRef.current
     if (!el || count < 2 || hintSeen() || reducedMotion() || !('IntersectionObserver' in window)) return
-    const io = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting || hintSeen()) return
-        io.disconnect()
+    let visible = false
+    let timer = 0
+    const arm = () => {
+      clearTimeout(timer)
+      if (!visible) return
+      timer = window.setTimeout(() => {
+        if (!visible || hintSeen()) return
+        cleanup()
         markHintSeen()
         setHint((h) => (h === 'wait' ? 'play' : h))
+      }, 600)
+    }
+    const io = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting
+        arm()
       },
       { threshold: 0.7 },
     )
+    // каждая прокрутка страницы откладывает старт — ждём, пока остановятся
+    const onPageScroll = () => {
+      if (visible) arm()
+    }
+    const cleanup = () => {
+      clearTimeout(timer)
+      io.disconnect()
+      window.removeEventListener('scroll', onPageScroll)
+    }
     io.observe(el)
-    return () => io.disconnect()
+    window.addEventListener('scroll', onPageScroll, { passive: true })
+    return cleanup
   }, [count])
 
   return (
@@ -382,8 +405,6 @@ export function Featured({ products, num }: Props) {
             ref={trackRef}
             className={[styles.track, hint === 'play' && styles.peek].filter(Boolean).join(' ')}
             onScroll={onScroll}
-            onPointerDown={stopHint}
-            onTouchStart={stopHint}
           >
             {products.map((p, i) => (
               <Link
