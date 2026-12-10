@@ -12,7 +12,12 @@ export function Footer() {
       <div className="container">
         <div className={styles.grid}>
           <div className={styles.about}>
-            <p className={styles.caps}>Mağaza haqqında</p>
+            <div className={styles.aboutHead}>
+              <span className={styles.mark} aria-hidden="true">
+                <img src="/images/logo-mark.webp" alt="" width="295" height="320" loading="lazy" decoding="async" />
+              </span>
+              <p className={styles.caps}>Mağaza haqqında</p>
+            </div>
             <p className={styles.text}>{store.description}</p>
           </div>
 

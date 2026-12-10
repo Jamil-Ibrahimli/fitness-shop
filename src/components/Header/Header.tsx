@@ -84,7 +84,6 @@ export function Header() {
     <header className={[styles.header, open && styles.isOpen, isHidden && styles.isHidden].filter(Boolean).join(' ')}>
       <div className={`container ${styles.bar}`}>
         <Link to="/" className={styles.logo} onClick={close} aria-label={`${store.name} — ana səhifə`}>
-          <img className={styles.logoMark} src="/images/logo-header.webp" alt="" width="122" height="132" />
           <span className={styles.logoText}>
             <span className={styles.logoWord}>
               {store.logoParts ? (

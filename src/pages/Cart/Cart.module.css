@@ -350,3 +350,12 @@
     transition: top 350ms var(--ease);
   }
 }
+
+/* банка-логотип над «Səbət boşdur» */
+.emptyMark {
+  display: block;
+  width: 120px;
+  height: auto;
+  margin-bottom: 20px;
+  filter: drop-shadow(0 18px 24px rgb(0 0 0 / 0.18));
+}

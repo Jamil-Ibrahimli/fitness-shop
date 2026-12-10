@@ -103,3 +103,37 @@
   font-size: var(--fs-xs);
   color: var(--c-gray-400);
 }
+
+/* значок-банка рядом с «Mağaza haqqında» */
+.aboutHead {
+  display: flex;
+  align-items: flex-end;
+  gap: 14px;
+}
+
+.aboutHead .caps {
+  flex: 1;
+}
+
+/* банка чёрная — на тёмном подвале её держит мягкое светлое пятно позади */
+.mark {
+  position: relative;
+  flex-shrink: 0;
+  width: 52px;
+  margin-bottom: 8px;
+}
+
+.mark::before {
+  content: '';
+  position: absolute;
+  inset: -40%;
+  z-index: 0;
+  background: radial-gradient(closest-side, rgb(255 255 255 / 0.16), transparent);
+}
+
+.mark img {
+  position: relative;
+  display: block;
+  width: 100%;
+  height: auto;
+}

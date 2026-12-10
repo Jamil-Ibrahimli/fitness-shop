@@ -23,6 +23,7 @@ export function Cart() {
   if (lines.length === 0) {
     return (
       <section className={`container ${styles.empty}`}>
+        <img className={styles.emptyMark} src="/images/logo-mark.webp" alt="" width="295" height="320" />
         <p className={`caps ${styles.kicker}`}>Səbət</p>
         <h1 className={styles.title}>Səbət boşdur</h1>
         <p className={styles.emptyText}>Kataloqdan məhsul seçin və «Səbətə əlavə edin» düyməsinə basın.</p>
