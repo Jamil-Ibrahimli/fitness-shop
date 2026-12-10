@@ -9,11 +9,16 @@ const supported = () => typeof window !== 'undefined' && 'IntersectionObserver' 
  */
 export function Reveal({ children }: { children: ReactNode }) {
   const ref = useRef<HTMLDivElement>(null)
-  const [shown, setShown] = useState(() => !supported())
+  // На сервере и при «оживлении» блок одинаково скрыт; без IntersectionObserver показываем сразу в эффекте
+  const [shown, setShown] = useState(false)
 
   useEffect(() => {
     const el = ref.current
     if (!el || shown) return
+    if (!supported()) {
+      const id = requestAnimationFrame(() => setShown(true))
+      return () => cancelAnimationFrame(id)
+    }
     const io = new IntersectionObserver(
       ([entry]) => {
         if (entry.isIntersecting) {

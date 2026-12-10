@@ -4,14 +4,12 @@ import { ArrowIcon } from '../../components/Icons/Icons'
 import { guides } from '../../data/guides'
 import { usePageMeta } from '../../lib/usePageMeta'
 import styles from './Guides.module.css'
+import { pageMeta } from '../../data/seo'
 
 const num = (i: number) => String(i + 1).padStart(2, '0')
 
 export function Guides() {
-  usePageMeta(
-    'Bələdçilər',
-    'Qidalanma və idman qidası haqqında qısa bələdçilər: aclıqsız arıqlamaq, nə qədər zülal lazımdır, protein, geyner, kreatin.',
-  )
+  usePageMeta(pageMeta.guides.title, pageMeta.guides.description)
 
   const [first, ...rest] = guides
 

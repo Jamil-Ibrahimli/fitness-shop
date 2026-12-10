@@ -150,6 +150,9 @@ p {
   isolation: isolate;
   background: var(--c-ink);
   color: var(--c-on-dark);
+  /* на тёмном фоне исходный, более светлый оранжевый: глубокий здесь читался бы хуже */
+  --c-accent: #e63312;
+  --c-accent-hover: #c92a0c;
 }
 
 .dark-grain::before {

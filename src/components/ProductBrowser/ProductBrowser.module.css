@@ -252,12 +252,14 @@
     gap: 12px;
   }
 
+  /* всегда одна строка; где не помещается (экраны уже ~1400px) — листается вбок, как на телефоне */
   .chips {
-    flex-wrap: wrap;
+    flex: 1 1 auto;
+    min-width: 0;
     gap: 5px;
-    margin: 0;
-    padding: 0;
-    overflow: visible;
+    margin: -6px 0;
+    padding: 6px 2px; /* место для тени и подъёма при наведении — прокрутка их не обрежет */
+    overflow-x: auto;
   }
 
   /* компактнее, чтобы все категории помещались в одну строку */
@@ -282,6 +284,15 @@
     align-self: center;
     flex-shrink: 0;
     gap: 8px;
+  }
+}
+
+/* там, где строка может не поместиться, правый край мягко гаснет — видно, что дальше есть ещё */
+@media (min-width: 900px) and (max-width: 1399px) {
+  .chips {
+    padding-right: 40px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
+    mask-image: linear-gradient(to right, #000 calc(100% - 40px), transparent);
   }
 }
 

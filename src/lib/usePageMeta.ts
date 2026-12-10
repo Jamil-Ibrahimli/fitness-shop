@@ -1,12 +1,10 @@
 import { useEffect } from 'react'
-import { store } from '../data/store'
-
-const SUFFIX = `${store.name} — idman qidası, ${store.city}`
+import { pageTitle } from '../data/seo'
 
 /** Ставит title и meta description для текущей страницы. */
 export function usePageMeta(title: string | null, description: string): void {
   useEffect(() => {
-    document.title = title ? `${title} · ${SUFFIX}` : `${SUFFIX}`
+    document.title = pageTitle(title)
     let tag = document.querySelector<HTMLMetaElement>('meta[name="description"]')
     if (!tag) {
       tag = document.createElement('meta')

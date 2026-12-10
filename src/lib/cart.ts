@@ -43,6 +43,7 @@ function read(): CartItem[] {
 
 let items: CartItem[] = typeof window === 'undefined' ? [] : read()
 const listeners = new Set<() => void>()
+const EMPTY: CartItem[] = []
 
 function commit(next: CartItem[]) {
   items = next
@@ -99,7 +100,8 @@ export function useCart() {
   const list = useSyncExternalStore(
     subscribe,
     () => items,
-    () => items,
+    // на сервере и при «оживлении» страницы корзина пуста — иначе разметка не совпадёт
+    () => EMPTY,
   )
   const lines: CartLine[] = list.flatMap((i) => {
     const product = getProduct(i.slug)

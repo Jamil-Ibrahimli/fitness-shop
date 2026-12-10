@@ -28,6 +28,9 @@ const steps = [
 // Пример для блока калькулятора — считается той же формулой, что и на странице.
 const example = calculate({ sex: 'male', age: 30, height: 180, weight: 80, activity: 'moderate', goal: 'maintain' })
 
+/** Прозрачный пиксель: подставляется вместо баннера, который на этом экране не показывается. */
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw=="
+
 export function Home() {
   usePageMeta(null, store.description)
 
@@ -45,7 +48,11 @@ export function Home() {
       <div className={styles.mobile}>
         {/* баннер: картинка зала + текст поверх */}
         <section className={styles.mBanner} aria-labelledby="m-title">
-          <img className={styles.bannerImg} src="/images/banner/hero-mobile.webp" alt="" width="800" height="729" />
+          {/* на компьютере вместо этой картинки — пустой пиксель: скрытая через CSS картинка всё равно скачивалась бы */}
+          <picture>
+            <source media="(min-width: 700px)" srcSet={BLANK} />
+            <img className={styles.bannerImg} src="/images/banner/hero-mobile.webp" alt="" width="800" height="729" fetchPriority="high" />
+          </picture>
           <div className={`container ${styles.mIntro}`}>
             <h1 id="m-title" className={styles.mTitle}>
               İdman qidası
@@ -144,7 +151,11 @@ export function Home() {
         {/* ---------- Первый экран ---------- */}
         <section className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.banner}>
-            <img className={styles.bannerImg} src="/images/banner/hero-wide.webp" alt="" width="1600" height="900" />
+            {/* на телефоне — пустой пиксель вместо широкой картинки */}
+            <picture>
+              <source media="(max-width: 699px)" srcSet={BLANK} />
+              <img className={styles.bannerImg} src="/images/banner/hero-wide.webp" alt="" width="1600" height="900" fetchPriority="high" />
+            </picture>
             <div className="container">
               <div className={styles.heroTop}>
                 <span className="caps">İdman qidası · {store.city}</span>
@@ -206,7 +217,7 @@ export function Home() {
               />
               <div className={styles.hits}>
                 {hits.map((p, i) => (
-                  <ProductCard key={p.slug} product={p} withShort={i === 0} className={i === 0 ? styles.hitMain : undefined} />
+                  <ProductCard key={p.slug} product={p} withShort={i === 0} big={i === 0} className={i === 0 ? styles.hitMain : undefined} />
                 ))}
               </div>
             </div>

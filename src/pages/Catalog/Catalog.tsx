@@ -6,14 +6,12 @@ import type { ProductStatus } from '../../data/types'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { generalMessage, waLink } from '../../lib/whatsapp'
 import styles from './Catalog.module.css'
+import { pageMeta } from '../../data/seo'
 
 const statusOrder: ProductStatus[] = ['in-stock', 'preorder', 'soon']
 
 export function Catalog() {
-  usePageMeta(
-    'Kataloq',
-    'Protein, geyner, kreatin, BCAA, omeqa və zal aksesuarları. Qiymətlər manatla, sifariş WhatsApp-da.',
-  )
+  usePageMeta(pageMeta.catalog.title, pageMeta.catalog.description)
 
   return (
     <>

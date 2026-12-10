@@ -12,7 +12,7 @@ import type { NutritionFact, Product as ProductType } from '../../data/types'
 import { formatNumber, formatPrice } from '../../lib/format'
 import { addToCart } from '../../lib/cart'
 import { accusative } from '../../lib/flavor'
-import { capsLang, fullName } from '../../lib/product'
+import { capsLang, productMeta } from '../../lib/product'
 import { useIsDesktop } from '../../lib/useIsDesktop'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { orderLink, quickOrderLink } from '../../lib/whatsapp'
@@ -45,12 +45,8 @@ function nutritionRows(p: ProductType): NutritionFact[] {
 }
 
 function ProductView({ product }: { product: ProductType }) {
-  usePageMeta(
-    `${product.name} — ${formatPrice(product.price)}`,
-    [`${fullName(product)}${product.weight ? `, ${product.weight}` : ''}.`, product.short, 'Sifariş WhatsApp-da.']
-      .filter(Boolean)
-      .join(' '),
-  )
+  const pageInfo = productMeta(product)
+  usePageMeta(pageInfo.title, pageInfo.description)
 
   const values = product.variants?.values ?? []
   const [picked, setPicked] = useState<string | null>(values.length === 1 ? values[0] : null)
@@ -168,7 +164,7 @@ function ProductView({ product }: { product: ProductType }) {
 
         <div className={styles.layout}>
           <div className={styles.media}>
-            <ProductImage product={product} eager />
+            <ProductImage product={product} eager large />
           </div>
 
           <div className={styles.info}>

@@ -414,7 +414,7 @@ export function Featured({ products, num }: Props) {
                 aria-label={`${i + 1} / ${count}: ${p.name}`}
                 tabIndex={i === index ? 0 : -1}
               >
-                <ProductImage product={p} eager={i === 0} />
+                <ProductImage product={p} eager={i === 0} large />
               </Link>
             ))}
           </div>

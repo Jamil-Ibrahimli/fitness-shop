@@ -6,12 +6,10 @@ import { store } from '../../data/store'
 import { usePageMeta } from '../../lib/usePageMeta'
 import { generalMessage, waLink } from '../../lib/whatsapp'
 import styles from './Faq.module.css'
+import { pageMeta } from '../../data/seo'
 
 export function Faq() {
-  usePageMeta(
-    'Tez-tez verilən suallar',
-    'Protein böyrəklərə ziyandırmı, qadınlar içə bilərmi, orijinalı saxtadan necə ayırmalı, sifariş və çatdırılma necədir.',
-  )
+  usePageMeta(pageMeta.faq.title, pageMeta.faq.description)
 
   return (
     <>

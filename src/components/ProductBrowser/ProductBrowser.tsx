@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 import { categories, products } from '../../data/products'
 import type { CategoryId, ProductStatus } from '../../data/types'
@@ -65,6 +65,25 @@ export function ProductBrowser({ simple = false, category, onCategoryChange, id 
   const countFor = (id: CategoryId | null) =>
     products.filter((p) => (!id || p.category === id) && (!onlyInStock || p.status === 'in-stock')).length
 
+  // Строка категорий на компьютере может листаться вбок — колесо мыши над ней листает её, а не страницу
+  // (пока есть куда листать; дошли до края — колесо снова прокручивает страницу).
+  const chipsRef = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    const el = chipsRef.current
+    if (!el) return
+    const onWheel = (e: WheelEvent) => {
+      if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) return // тачпад уже листает вбок сам
+      const max = el.scrollWidth - el.clientWidth
+      if (max <= 0) return
+      const next = el.scrollLeft + e.deltaY
+      if ((e.deltaY < 0 && el.scrollLeft <= 0) || (e.deltaY > 0 && el.scrollLeft >= max - 1)) return
+      e.preventDefault()
+      el.scrollLeft = Math.max(0, Math.min(max, next))
+    }
+    el.addEventListener('wheel', onWheel, { passive: false })
+    return () => el.removeEventListener('wheel', onWheel)
+  }, [])
+
   // Пустые категории не показываем, чтобы не было кнопок «в никуда».
   const usedCategories = categories.filter((c) => products.some((p) => p.category === c.id))
 
@@ -93,7 +112,7 @@ export function ProductBrowser({ simple = false, category, onCategoryChange, id 
               </span>
             </div>
           ) : (
-            <div className={styles.chips} role="group" aria-label="Kateqoriyalar">
+            <div ref={chipsRef} className={styles.chips} role="group" aria-label="Kateqoriyalar">
               <button
                 type="button"
                 className={styles.chip}
@@ -140,6 +159,8 @@ export function ProductBrowser({ simple = false, category, onCategoryChange, id 
       </div>
 
       <section className={['container', simple && styles.simple].filter(Boolean).join(' ')} aria-label="Məhsullar">
+        {/* заголовок для скринридеров: карточки (h3) идут после h1 — без h2 между ними порядок заголовков нарушен */}
+        <h2 className="visually-hidden">Məhsullar</h2>
         <p className={styles.result} aria-live="polite">
           Göstərilir: {visible.length}
         </p>

@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import type { Product } from '../../data/types'
 import { fullName } from '../../lib/product'
 import styles from './ProductImage.module.css'
@@ -69,14 +69,32 @@ interface Props {
   tone?: 'light' | 'dark'
   className?: string
   eager?: boolean
+  /** Крупное фото (страница товара, хиты): на телефоне во всю ширину. Иначе — карточка каталога. */
+  large?: boolean
 }
 
-export function ProductImage({ product, tone = 'light', className, eager }: Props) {
+/** /images/products/1111.avif → /images/products/sm/1111.avif (320 px, делает scripts/thumbs.mjs). */
+function thumbOf(src: string): string | null {
+  const m = /^(\/images\/products\/)([^/]+)\.\w+$/.exec(src)
+  return m ? `${m[1]}sm/${m[2]}.avif` : null
+}
+
+export function ProductImage({ product, tone = 'light', className, eager, large = false }: Props) {
   const [failedSrc, setFailedSrc] = useState<string | null>(null)
   const [loadedSrc, setLoadedSrc] = useState<string | null>(null)
+  const imgRef = useRef<HTMLImageElement>(null)
   const src = product.image
   const showImage = Boolean(src) && failedSrc !== src
   const loaded = showImage && loadedSrc === src
+  const thumb = src ? thumbOf(src) : null
+  // фото из готовой разметки могло загрузиться раньше, чем React «оживил» страницу, — onLoad тогда не придёт
+  useEffect(() => {
+    const img = imgRef.current
+    if (img?.complete && img.naturalWidth > 0 && src) setLoadedSrc(src)
+    // дальше показом управляет React: метка из index.html не должна «держать» фото другого товара
+    else img?.parentElement?.removeAttribute('data-ready')
+  }, [src])
+  const sizes = large ? '(max-width: 699px) 100vw, 600px' : '(max-width: 699px) 42vw, (max-width: 1099px) 28vw, 300px'
 
   return (
     <div className={[styles.frame, styles[tone], loaded && styles.hasPhoto, className].filter(Boolean).join(' ')}>
@@ -86,10 +104,16 @@ export function ProductImage({ product, tone = 'light', className, eager }: Prop
       </div>
       {showImage && (
         <img
+          ref={imgRef}
+          data-photo=""
           className={[styles.img, loaded && styles.loaded].filter(Boolean).join(' ')}
           src={src}
+          srcSet={thumb ? `${thumb} 320w, ${src} 600w` : undefined}
+          sizes={thumb ? sizes : undefined}
           alt={fullName(product)}
           loading={eager ? 'eager' : 'lazy'}
+          // главное фото страницы — качать раньше остальных картинок
+          fetchPriority={eager ? 'high' : undefined}
           decoding="async"
           onLoad={() => setLoadedSrc(src ?? null)}
           onError={() => setFailedSrc(src ?? null)}

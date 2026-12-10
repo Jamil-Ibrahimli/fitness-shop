@@ -6,7 +6,9 @@ export const store: StoreInfo = {
   city: 'Bakı',
   tagline: 'Məqsədə uyğun idman qidası',
   description:
-    'Protein, geyner, kreatin və zal üçün hər şey. Yalnız orijinal məhsul, məqsəd və büdcəyə görə seçməyə kömək edirik, sifariş WhatsApp-da.',
+    'Protein, geyner, kreatin, məşqöncəsi və vitaminlər. Yalnız orijinal məhsul, məqsəd və büdcəyə görə seçməyə kömək edirik, sifariş WhatsApp-da.',
+  // Адрес сайта — для превью ссылок и карты сайта. На Netlify подставляется сам; впишите, если собираете не там.
+  siteUrl: '',
   whatsapp: '994773139363',
   phoneDisplay: '+994 77 313 93 63',
   hours: 'Saat 9:00-dan 22:00-dək cavab veririk',

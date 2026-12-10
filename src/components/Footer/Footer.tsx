@@ -56,7 +56,7 @@ export function Footer() {
 
         <div className={styles.bottom}>
           <span>
-            © {year} {store.name}, {store.city}
+            © <span suppressHydrationWarning>{year}</span> {store.name}, {store.city}
           </span>
           <span>Saytdakı məlumat tibbi tövsiyə deyil</span>
         </div>

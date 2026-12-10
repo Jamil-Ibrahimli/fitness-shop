@@ -19,12 +19,16 @@ const reducedMotion = () =>
  */
 export function CountUp({ value, decimals = 0, duration = 2800, className }: Props) {
   const ref = useRef<HTMLSpanElement>(null)
-  const instant = reducedMotion() || typeof IntersectionObserver === 'undefined'
-  const [current, setCurrent] = useState(instant ? value : 0)
+  // на сервере и при «оживлении» всегда 0, чтобы разметка совпала; без анимации — сразу итог в эффекте
+  const [current, setCurrent] = useState(0)
 
   useEffect(() => {
     const el = ref.current
-    if (!el || instant) return
+    if (!el) return
+    if (reducedMotion() || typeof IntersectionObserver === 'undefined') {
+      const id = requestAnimationFrame(() => setCurrent(value))
+      return () => cancelAnimationFrame(id)
+    }
     let frame = 0
     const io = new IntersectionObserver(
       ([entry]) => {
@@ -46,7 +50,7 @@ export function CountUp({ value, decimals = 0, duration = 2800, className }: Pro
       io.disconnect()
       cancelAnimationFrame(frame)
     }
-  }, [value, duration, instant])
+  }, [value, duration])
 
   // всегда одинаковое число знаков после запятой (2,10, а не 2,1) — цифры не «прыгают» по ширине
   const format = (n: number) => {

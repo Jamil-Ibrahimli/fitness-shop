@@ -382,8 +382,9 @@ export const products: Product[] = [
     },
   },
   // Источник: iHerb, NutraBio Classic Whey 2,27 кг. Цена — с iHerb (временно, обсудить с другом).
-  // На iHerb сейчас нет в наличии — статус «soon». Состава и описания в присланном тексте не было.
-  // Ice Cream Cookie Dream есть только в 907 г — не добавлен.
+  // На iHerb сейчас нет в наличии — статус «soon». Ice Cream Cookie Dream есть только в 907 г — не добавлен.
+  // Описание и способ применения — с сайта производителя (nutrabio.com/products/classic-whey);
+  // состав на порцию — с этикетки у ретейлеров (34,42 г: 130 ккал, 2 г жиров; у разных вкусов граммы мерной ложки чуть разные).
   {
     slug: 'nutrabio-classic-whey',
     name: 'Classic Whey Protein',
@@ -395,11 +396,27 @@ export const products: Product[] = [
     servings: 66,
     image: '/images/products/121212.avif',
     variants: { label: 'dad', values: ['Şokoladlı milkşeyk', 'Kremli vanil', 'Çiyələkli tort'] },
-    short: 'Zərdab zülalı, 2,27 kq — 66 porsiya. Qlütensiz, soyasız.',
+    short: 'Zərdab konsentratı WPC80: porsiyada 25 q zülal, təxminən 130 kkal, əlavə şəkər yoxdur.',
+    note: [
+      'Zərdab zülalı konsentratı (WPC80): hər porsiyada 25 q zülal, 3 q-dan az karbohidrat və təxminən 130 kkal, əlavə şəkər yoxdur. Tam amin turşusu profili — əzələ artımı, məşqdən sonra bərpa və gündəlik zülal normasını tamamlamaq üçün.',
+      'Tərkibi tam açıq yazılıb: gizli qarışıq, doldurucu, maltodekstrin, dekstroza və süni rəng yoxdur, zülalın miqdarı ucuz amin turşuları hesabına artırılmır. Hər partiya üçüncü tərəf laboratoriyasında yoxlanılır. Qlütensiz, halal və koşer sertifikatlı.',
+      'Məşqdən sonra, yeməklər arasında və ya zülal çatmayanda: 1 ölçü qaşığını 180 ml su və ya istədiyiniz içki ilə şeykerdə və ya blenderdə 25–30 saniyə qarışdırın. Yağsız südlə daha qatı və kremli olur. Tərkibində süd (laktoza) var.',
+    ],
+    perServing: {
+      size: '1 ölçü qaşığı (34 q)',
+      protein: 25,
+      calories: 130,
+      fat: 2,
+      extra: [
+        { label: 'Karbohidrat', value: '3 q-dan az' },
+        { label: 'Əlavə şəkər', value: '0 q' },
+      ],
+    },
   },
   // Источник: iHerb, NOW Sports Amino Complete 360 капсул. Цена — с iHerb (временно, обсудить с другом).
-  // На iHerb сейчас нет в наличии (ожидается 20 декабря) — статус «soon». Состава и описания в тексте не было.
-  // Есть ещё 120 капсул за 24,39 ₼ — не добавлено.
+  // На iHerb сейчас нет в наличии (ожидается 20 декабря) — статус «soon». Есть ещё 120 капсул за 24,39 ₼ — не добавлено.
+  // Состав, описание и предупреждения — с сайта производителя (nowfoods.com, Amino Complete Capsules).
+  // BCAA = лейцин 205 + изолейцин 115 + валин 141 = 461 мг (типичный профиль, по данным NOW).
   {
     slug: 'now-amino-complete',
     name: 'Amino Complete',
@@ -411,6 +428,21 @@ export const products: Product[] = [
     servings: 90,
     image: '/images/products/131313.avif',
     short: 'Amin turşuları kompleksi kapsulda. Porsiya — 4 kapsul, qutu 90 porsiya.',
+    note: [
+      'Zülal və sərbəst amin turşularının qarışığı: bir məhsulda 20 amin turşusu. Mənbələri — zərdab izolyatı, soya izolyatı və kazein, üstəlik L-qlutamin, L-arginin və L-ornitin. Amin turşuları əzələ toxumasının bərpası və inkişafı üçün lazımdır.',
+      'Əlavə olaraq B6 vitamini — amin turşularının mübadiləsində iştirak edir. Bu protein əvəzi deyil: porsiyada cəmi 2 q zülal var, məşq və qidalanmaya əlavədir. Halal, koşer, qlütensiz.',
+      'Gündə 4 kapsul, mümkünsə şirə ilə. Tərkibində süd və soya var. Yalnız böyüklər üçün; hamiləlik, əmizdirmə dövründə, dərman qəbul edirsinizsə və ya xəstəliyiniz varsa, əvvəlcə həkimlə məsləhətləşin.',
+    ],
+    perServing: {
+      size: '4 kapsul',
+      protein: 2,
+      calories: 10,
+      extra: [
+        { label: 'Amin turşuları qarışığı', value: '2,8 q' },
+        { label: 'BCAA (leysin, izoleysin, valin)', value: '461 mq' },
+        { label: 'B6 vitamini', value: '13 mq' },
+      ],
+    },
   },
   // Источник: iHerb, UNN-03108. Цена — с iHerb (временно; шоколад 164,11 ₼, ваниль и Cookies & Cream 165,48 ₼ — взята максимальная).
   {

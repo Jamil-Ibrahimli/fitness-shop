@@ -32,7 +32,7 @@
   font-weight: 500;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  opacity: 0.6;
+  opacity: 0.7; /* 0,6 давало контраст 4,49 — чуть ниже нормы 4,5 */
 }
 
 
@@ -68,11 +68,14 @@
   transition: opacity 240ms var(--ease);
 }
 
-.loaded {
+.loaded,
+/* data-ready ставит скрипт в index.html, когда фото из готовой разметки загрузилось раньше React */
+[data-ready] > .img {
   opacity: 1;
 }
 
 /* фото загрузилось — силуэт-заглушка больше не нужен */
-.hasPhoto .placeholder {
+.hasPhoto .placeholder,
+[data-ready] > .placeholder {
   visibility: hidden;
 }

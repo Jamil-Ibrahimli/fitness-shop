@@ -120,6 +120,11 @@ export interface StoreInfo {
   city: string
   tagline: string
   description: string
+  /**
+   * Адрес сайта без слеша в конце, например https://abcform.netlify.app.
+   * Нужен для превью ссылок и карты сайта. При сборке на Netlify берётся сам (переменная URL), это — запасной.
+   */
+  siteUrl?: string
   /** Номер для wa.me: только цифры, с кодом страны. */
   whatsapp: string
   /** Номер для показа на сайте. */

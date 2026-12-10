@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { Suspense, useEffect } from 'react'
 import { Outlet, useLocation } from 'react-router-dom'
 import { Footer } from '../Footer/Footer'
 import { Header } from '../Header/Header'
@@ -19,7 +19,9 @@ export function Layout() {
       </a>
       <Header />
       <main id="main" className={styles.main}>
-        <Outlet />
+        <Suspense fallback={<div style={{ minHeight: '100vh' }} />}>
+          <Outlet />
+        </Suspense>
       </main>
       <Footer />
       <WhatsAppFab />

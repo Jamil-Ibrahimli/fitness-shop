@@ -13,6 +13,7 @@ import {
 import { formatNumber } from '../../lib/format'
 import { usePageMeta } from '../../lib/usePageMeta'
 import styles from './Calculator.module.css'
+import { pageMeta } from '../../data/seo'
 
 type NumField = 'age' | 'height' | 'weight'
 
@@ -56,10 +57,7 @@ function parse(value: string, field: NumField): number | null {
 }
 
 export function Calculator() {
-  usePageMeta(
-    'Kalori və zülal kalkulyatoru',
-    'Mifflin–San Jeor düsturu ilə kalori normanızı və arıqlamaq, çəkini saxlamaq və ya çəki yığmaq üçün zülal normanızı hesablayın.',
-  )
+  usePageMeta(pageMeta.calculator.title, pageMeta.calculator.description)
 
   const uid = useId()
   const [sex, setSex] = useState<Sex>('male')
