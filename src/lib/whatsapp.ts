@@ -32,8 +32,10 @@ const siteUrl = (import.meta.env.VITE_SITE_URL || store.siteUrl).replace(/\/$/, 
  * (картинки из public/og, см. scripts/og-images.mjs). Приложить картинку через wa.me нельзя — только текст.
  * Без адреса сайта (локальная разработка) ссылку не добавляем.
  */
+const productUrl = (product: Product) => `${siteUrl}/catalog/${product.slug}`
+
 function withProductLink(text: string, product: Product): string {
-  return siteUrl ? `${text}\n\n${siteUrl}/catalog/${product.slug}` : text
+  return siteUrl ? `${text}\n\n${productUrl(product)}` : text
 }
 
 export function orderLink(product: Product, variant?: string): string {
@@ -60,16 +62,23 @@ export function quickOrderLink(product: Product): string {
 
 export const generalMessage = 'Salam! İdman qidası seçmək istəyirəm.'
 
-/** Одно сообщение на всю корзину: список с количеством и сумма. */
+/**
+ * Одно сообщение на всю корзину: список с количеством и сумма.
+ * Под каждым товаром — ссылка на его страницу. Карточку с фото WhatsApp покажет только для первой ссылки,
+ * остальные — просто ссылки, по которым магазин откроет товар.
+ */
 export function cartMessage(lines: { product: Product; variant?: string; qty: number }[]): string {
   const rows = lines.map((l, i) => {
     const variantPart =
       l.variant && l.product.variants ? `, ${l.product.variants.label}: ${l.variant.toLocaleLowerCase('az')}` : ''
     const preorder = l.product.status === 'preorder' ? ' (sifarişlə)' : ''
-    return `${i + 1}. ${productTitle(l.product)}${variantPart}${preorder} — ${l.qty} əd.`
+    const row = `${i + 1}. ${productTitle(l.product)}${variantPart}${preorder} — ${l.qty} əd.`
+    return siteUrl ? `${row}\n${productUrl(l.product)}` : row
   })
   const total = lines.reduce((sum, l) => sum + l.qty * l.product.price, 0)
-  return ['Salam! Sifariş etmək istəyirəm:', ...rows, `Cəmi: ${formatPrice(total)}`].join('\n')
+  // со ссылками товары разделяем пустой строкой, чтобы список читался
+  const gap = siteUrl ? '\n\n' : '\n'
+  return ['Salam! Sifariş etmək istəyirəm:', rows.join(gap), `Cəmi: ${formatPrice(total)}`].join(gap)
 }
 
 export function cartLink(lines: Parameters<typeof cartMessage>[0]): string {
