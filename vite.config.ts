@@ -8,6 +8,8 @@ export default defineConfig(({ isSsrBuild }) => ({
     apply: 'serve',
   },
   plugins: [react()],
+  // адрес сайта для ссылок на товар в сообщениях WhatsApp; Netlify при сборке ставит переменную URL сам
+  define: { 'import.meta.env.VITE_SITE_URL': JSON.stringify(process.env.URL ?? '') },
   build: {
     // manifest.json: какие файлы стилей и кода нужны каждой странице (берёт scripts/prerender.mjs)
     manifest: true,
