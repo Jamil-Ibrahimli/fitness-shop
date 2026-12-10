@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { Button } from '../../components/Button/Button'
 import { CountUp } from '../../components/CountUp/CountUp'
@@ -36,6 +36,19 @@ export function Home() {
 
   // Категория в списке товаров на телефоне — её выбирают и плитки, и кнопки над списком
   const [cat, setCat] = useState<CategoryId | null>(null)
+  const stageRef = useRef<HTMLDivElement>(null)
+  const heroRef = useRef<HTMLElement>(null)
+
+  // Компьютер: хиты лежат под баннером и стоят на месте, пока баннер уезжает вверх (CSS .stage/.under).
+  // Для этого CSS нужна высота баннера — она зависит от ширины экрана, поэтому меряем.
+  useEffect(() => {
+    const stage = stageRef.current
+    const hero = heroRef.current
+    if (!stage || !hero || typeof ResizeObserver === 'undefined') return
+    const ro = new ResizeObserver(() => stage.style.setProperty('--hero-h', `${hero.offsetHeight}px`))
+    ro.observe(hero)
+    return () => ro.disconnect()
+  }, [])
   const usedCategories = categories.filter((c) => products.some((p) => p.category === c.id))
   const pickCategory = (id: CategoryId) => {
     setCat(id)
@@ -148,8 +161,9 @@ export function Home() {
 
       {/* ===== ПЛАНШЕТ И КОМПЬЮТЕР: витрина ===== */}
       <div className={styles.desktop}>
-        {/* ---------- Первый экран ---------- */}
-        <section className={styles.hero} aria-labelledby="hero-title">
+        {/* ---------- Первый экран + хиты под ним (на компьютере баннер уезжает и открывает хиты) ---------- */}
+        <div ref={stageRef} className={styles.stage}>
+        <section ref={heroRef} className={styles.hero} aria-labelledby="hero-title">
           <div className={styles.banner}>
             {/* на телефоне — пустой пиксель вместо широкой картинки */}
             <picture>
@@ -205,6 +219,7 @@ export function Home() {
         </section>
 
         {/* ---------- 01 Хиты ---------- */}
+        <div className={styles.under}>
         <Reveal>
           <section className={styles.section} aria-labelledby="hits-title">
             <div className="container">
@@ -223,6 +238,8 @@ export function Home() {
             </div>
           </section>
         </Reveal>
+        </div>
+        </div>
 
         {/* ---------- 02 Калькулятор ---------- */}
         <Reveal>
